@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 2,
+  "id": "statue-veiled-marble",
+  "name": "面纱（单雕塑专注）",
+  "description": "单一《面纱》大理石粒子背景，细腻柔光质感，明暗模式均极富层次。",
+  "appearance": "dark",
+  "ui": {
+    "glassStyle": "sheer",
+    "switcherPosition": "bottom-right"
+  },
+  "particle": {
+    "enabled": true,
+    "particleCount": 140000,
+    "particleSize": 1.70,
+    "particleOpacity": 0.94,
+    "underlayOpacityDark": 0.28,
+    "underlayOpacityLight": 0.14,
+    "speed": 0.56,
+    "noiseScale": 0.00018,
+    "noiseStrength": 0.0048,
+    "damping": 0.9918,
+    "ambientCycle": 80,
+    "cursorStrength": 32,
+    "cursorInteraction": true,
+    "autoSwitch": false,
+    "imageDurationSeconds": 45,
+    "morphDurationSeconds": 2.8,
+    "introDurationSeconds": 1.8,
+    "introSpread": 0.84,
+    "dprCap": 1.5,
+    "darkBackground": "#050608",
+    "lightBackground": "#f4f4f6",
+    "showSwitcher": false
+  },
+  "images": [
+    {
+      "src": "@sculptures/04-veiled-marble.jpg",
+      "title": "面纱",
+      "positionX": 52,
+      "positionY": 8,
+      "zoom": 1.18,
+      "focusX": 48,
+      "mobileZoom": 1.02
+    }
+  ]
+}

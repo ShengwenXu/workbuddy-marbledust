@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 2,
+  "id": "statue-spear-deity",
+  "name": "持矛神像（单雕塑专注）",
+  "description": "单一《持矛神像》单色粒子背景，宏阔构图。",
+  "appearance": "dark",
+  "ui": {
+    "glassStyle": "sheer",
+    "switcherPosition": "bottom-right"
+  },
+  "particle": {
+    "enabled": true,
+    "particleCount": 140000,
+    "particleSize": 1.72,
+    "particleOpacity": 0.95,
+    "underlayOpacityDark": 0.30,
+    "underlayOpacityLight": 0.14,
+    "speed": 0.58,
+    "noiseScale": 0.00018,
+    "noiseStrength": 0.005,
+    "damping": 0.9918,
+    "ambientCycle": 78,
+    "cursorStrength": 34,
+    "cursorInteraction": true,
+    "autoSwitch": false,
+    "imageDurationSeconds": 45,
+    "morphDurationSeconds": 2.8,
+    "introDurationSeconds": 1.8,
+    "introSpread": 0.86,
+    "dprCap": 1.5,
+    "darkBackground": "#050608",
+    "lightBackground": "#f4f4f6",
+    "showSwitcher": false
+  },
+  "images": [
+    {
+      "src": "@sculptures/01-spear-deity.jpg",
+      "title": "持矛神像",
+      "positionX": 36,
+      "positionY": 10,
+      "zoom": 1.18,
+      "focusX": 52,
+      "mobileZoom": 1.02
+    }
+  ]
+}

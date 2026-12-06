@@ -1,0 +1,34 @@
+{
+  "name": "workbuddy-marbledust",
+  "version": "1.0.0",
+  "description": "WorkBuddy MarbleDust: non-invasive WebGL monochrome classical particle skin injector for Tencent WorkBuddy desktop client (macOS & Windows).",
+  "type": "module",
+  "private": false,
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "bin": {
+    "workbuddy-marbledust": "./cli.mjs"
+  },
+  "scripts": {
+    "start": "node cli.mjs start",
+    "status": "node cli.mjs status",
+    "list": "node cli.mjs list",
+    "verify": "node cli.mjs verify",
+    "restore": "node cli.mjs restore",
+    "doctor": "node cli.mjs doctor"
+  },
+  "keywords": [
+    "workbuddy",
+    "marbledust",
+    "skin",
+    "theme",
+    "webgl",
+    "particles",
+    "cdp",
+    "electron",
+    "macos",
+    "windows"
+  ]
+}

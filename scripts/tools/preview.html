@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="wb-marbledust" data-wb-skin-mode="dark" data-wb-glass="sheer">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WorkBuddy MarbleDust Preview</title>
+  <link rel="stylesheet" href="../../assets/skin.css" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: var(--wbmd-font-sans);
+      color: var(--wbmd-text-main);
+    }
+    #root {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      grid-template-rows: 44px 1fr;
+      height: 100vh;
+      width: 100vw;
+    }
+    .workbuddy-topbar {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      font-size: 13px;
+    }
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .conversation-sidebar {
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sidebar-section-title {
+      font-family: var(--wbmd-font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--wbmd-text-tertiary);
+      padding: 6px 8px 2px;
+    }
+    .conversation-item {
+      padding: 9px 11px;
+      font-size: 13px;
+      color: var(--wbmd-text-secondary);
+      cursor: pointer;
+    }
+    .conversation-agent-card._selected_demo {
+      padding: 9px 11px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--wbmd-text-main);
+    }
+    .chat-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 36px 56px;
+      gap: 20px;
+    }
+    .wb-home-header {
+      text-align: center;
+      max-width: 680px;
+    }
+    .wb-home-header h1 {
+      margin: 0 0 8px;
+      font-size: 30px;
+      font-weight: 600;
+    }
+    .wb-home-header p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--wbmd-text-secondary);
+    }
+    .wb-scene-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .quick-actions__item {
+      padding: 6px 13px;
+      font-size: 12.5px;
+      color: var(--wbmd-text-secondary);
+      cursor: pointer;
+    }
+    .cr-input-box__main {
+      width: min(720px, 100%);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .cr-input-box__main textarea {
+      width: 100%;
+      min-height: 64px;
+      border: 0;
+      outline: 0;
+      resize: none;
+      background: transparent;
+      color: var(--wbmd-text-main);
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .composer-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--wbmd-text-tertiary);
+    }
+    .prompt-list {
+      width: min(720px, 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .wb-home-prompt-list__row {
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      color: var(--wbmd-text-secondary);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div id="wb-marbledust-bg" aria-hidden="true"></div>
+  <div id="root">
+    <header class="workbuddy-topbar">
+      <div class="topbar-brand">
+        <span>WorkBuddy</span>
+        <span style="opacity:0.4;">/</span>
+        <span style="font-family:var(--wbmd-font-mono);font-size:12px;opacity:0.75;">MarbleDust Preview</span>
+      </div>
+    </header>
+
+    <aside class="conversation-sidebar">
+      <div class="sidebar-section-title">Workspace</div>
+      <div class="conversation-agent-card _selected_demo">MarbleDust 单色雕塑粒子</div>
+      <div class="conversation-item">重构跨平台 CLI 与守护进程</div>
+      <div class="conversation-item">审阅 WebGL 着色器性能指标</div>
+      <div class="conversation-item">生成自动化构建脚本</div>
+      <div class="sidebar-section-title" style="margin-top:auto;">Controls</div>
+      <div style="padding:4px 8px;font-family:var(--wbmd-font-mono);font-size:11px;color:var(--wbmd-text-tertiary);line-height:1.7;">
+        [ / ] 切换雕塑<br />
+        右下胶囊 切换深浅模式<br />
+        移动光标 扰动银尘尾迹
+      </div>
+    </aside>
+
+    <main class="chat-container">
+      <div class="wb-home-header">
+        <h1>WorkBuddy, MarbleDust.</h1>
+        <p>黑曜石银尘与古典大理石粒子画廊，支持右下角极简胶囊一键切换明暗模式</p>
+      </div>
+
+      <div class="wb-scene-tabs">
+        <button class="quick-actions__item" type="button">创作文档</button>
+        <button class="quick-actions__item" type="button">分析数据</button>
+        <button class="quick-actions__item" type="button">代码开发</button>
+        <button class="quick-actions__item" type="button">设计创意</button>
+      </div>
+
+      <div class="cr-input-box__main">
+        <textarea placeholder="今天帮你做些什么？@ 添加上下文，/调用技能与指令"></textarea>
+        <div class="composer-footer">
+          <span style="font-family:var(--wbmd-font-mono);">MarbleDust WebGL · 145k pts</span>
+          <span>⌘ + Enter</span>
+        </div>
+      </div>
+
+      <div class="prompt-list">
+        <button class="wb-home-prompt-list__row" type="button">用单文件 HTML 制作交互式粒子光场生成艺术 ↗</button>
+        <button class="wb-home-prompt-list__row" type="button">整理一份跨平台 Electron 客户端非侵入式美化方案 ↗</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="../../assets/particle-engine.js"></script>
+  <script>
+    const root = document.documentElement;
+    const engine = window.__WBMD_MOUNT_ENGINE__({
+      container: document.getElementById('wb-marbledust-bg'),
+      mode: 'dark',
+      switcherPosition: 'bottom-right',
+      onToggleMode: () => {
+        const next = root.getAttribute('data-wb-skin-mode') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-wb-skin-mode', next);
+        engine.setMode(next);
+      },
+      config: {
+        particleCount: 145000,
+        particleSize: 1.72,
+        particleOpacity: 0.96,
+        underlayOpacityDark: 0.30,
+        underlayOpacityLight: 0.14,
+        speed: 0.62,
+        noiseScale: 0.00018,
+        noiseStrength: 0.0052,
+        damping: 0.9918,
+        ambientCycle: 76,
+        cursorStrength: 34,
+        cursorInteraction: true,
+        autoSwitch: true,
+        imageDurationSeconds: 26,
+        morphDurationSeconds: 3.0,
+        introDurationSeconds: 1.9,
+        introSpread: 0.88,
+        dprCap: 1.5,
+        darkBackground: '#050608',
+        lightBackground: '#f4f4f6',
+        showSwitcher: true
+      },
+      images: [
+        { src: '../../assets/sculptures/01-spear-deity.jpg', title: '持矛神像', positionX: 36, positionY: 10, zoom: 1.18, focusX: 52 },
+        { src: '../../assets/sculptures/02-winged-messenger.jpg', title: '翼使', positionX: 34, positionY: 8, zoom: 1.16, focusX: 46 },
+        { src: '../../assets/sculptures/03-thinker.jpg', title: '沉思者', positionX: 46, positionY: 50, zoom: 1.18, focusX: 50 },
+        { src: '../../assets/sculptures/04-veiled-marble.jpg', title: '面纱', positionX: 52, positionY: 8, zoom: 1.18, focusX: 48 },
+        { src: '../../assets/sculptures/05-reaching-youth.jpg', title: '仰望', positionX: 26, positionY: 24, zoom: 1.15, focusX: 62 },
+        { src: '../../assets/sculptures/06-david-hero.jpg', title: '大卫', positionX: 52, positionY: 40, zoom: 1.18, focusX: 52 }
+      ]
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 2,
+  "id": "gallery-monochrome",
+  "name": "古典雕塑粒子画廊（6 尊动态变形）",
+  "description": "默认主题：黑曜石银尘（深色默认）/ 雪花石膏墨点（浅色可切）单色粒子雕塑画廊，6 尊古典大理石雕塑周期性流体变形，支持鼠标气流尾迹与极简悬浮切换栏。",
+  "appearance": "dark",
+  "ui": {
+    "glassStyle": "sheer",
+    "switcherPosition": "bottom-right"
+  },
+  "particle": {
+    "enabled": true,
+    "particleCount": 145000,
+    "particleSize": 1.72,
+    "particleOpacity": 0.96,
+    "underlayOpacityDark": 0.30,
+    "underlayOpacityLight": 0.14,
+    "speed": 0.62,
+    "noiseScale": 0.00018,
+    "noiseStrength": 0.0052,
+    "damping": 0.9918,
+    "ambientCycle": 76,
+    "cursorStrength": 34,
+    "cursorInteraction": true,
+    "autoSwitch": true,
+    "imageDurationSeconds": 32,
+    "morphDurationSeconds": 3.0,
+    "introDurationSeconds": 1.9,
+    "introSpread": 0.88,
+    "dprCap": 1.5,
+    "darkBackground": "#050608",
+    "lightBackground": "#f4f4f6",
+    "showSwitcher": true
+  },
+  "images": [
+    {
+      "src": "@sculptures/01-spear-deity.jpg",
+      "title": "持矛神像",
+      "positionX": 36,
+      "positionY": 10,
+      "zoom": 1.18,
+      "focusX": 52,
+      "mobileZoom": 1.02
+    },
+    {
+      "src": "@sculptures/02-winged-messenger.jpg",
+      "title": "翼使",
+      "positionX": 34,
+      "positionY": 8,
+      "zoom": 1.16,
+      "focusX": 46,
+      "mobileZoom": 1.02
+    },
+    {
+      "src": "@sculptures/03-thinker.jpg",
+      "title": "沉思者",
+      "positionX": 46,
+      "positionY": 50,
+      "zoom": 1.18,
+      "focusX": 50,
+      "mobileZoom": 1.00
+    },
+    {
+      "src": "@sculptures/04-veiled-marble.jpg",
+      "title": "面纱",
+      "positionX": 52,
+      "positionY": 8,
+      "zoom": 1.18,
+      "focusX": 48,
+      "mobileZoom": 1.02
+    },
+    {
+      "src": "@sculptures/05-reaching-youth.jpg",
+      "title": "仰望",
+      "positionX": 26,
+      "positionY": 24,
+      "zoom": 1.15,
+      "focusX": 62,
+      "mobileZoom": 1.02
+    },
+    {
+      "src": "@sculptures/06-david-hero.jpg",
+      "title": "大卫",
+      "positionX": 52,
+      "positionY": 40,
+      "zoom": 1.18,
+      "focusX": 52,
+      "mobileZoom": 1.02
+    }
+  ]
+}

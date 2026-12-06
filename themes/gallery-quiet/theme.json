@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 2,
+  "id": "gallery-quiet",
+  "name": "静谧画廊（低干扰节能版）",
+  "description": "更克制的粒子密度与低对比度，隐藏浮动切换条（仍可用 [ / ] 快捷键切换雕塑），适合长时间深度编码与文档阅读。",
+  "appearance": "dark",
+  "ui": {
+    "glassStyle": "balanced",
+    "switcherPosition": "bottom-right"
+  },
+  "particle": {
+    "enabled": true,
+    "particleCount": 88000,
+    "particleSize": 1.62,
+    "particleOpacity": 0.80,
+    "underlayOpacityDark": 0.22,
+    "underlayOpacityLight": 0.10,
+    "speed": 0.45,
+    "noiseScale": 0.00016,
+    "noiseStrength": 0.0038,
+    "damping": 0.992,
+    "ambientCycle": 96,
+    "cursorStrength": 22,
+    "cursorInteraction": true,
+    "autoSwitch": true,
+    "imageDurationSeconds": 60,
+    "morphDurationSeconds": 3.4,
+    "introDurationSeconds": 1.8,
+    "introSpread": 0.72,
+    "dprCap": 1.25,
+    "darkBackground": "#050608",
+    "lightBackground": "#f4f4f6",
+    "showSwitcher": false
+  },
+  "images": [
+    {
+      "src": "@sculptures/03-thinker.jpg",
+      "title": "沉思者",
+      "positionX": 46,
+      "positionY": 50,
+      "zoom": 1.16,
+      "focusX": 50,
+      "mobileZoom": 1.00
+    },
+    {
+      "src": "@sculptures/04-veiled-marble.jpg",
+      "title": "面纱",
+      "positionX": 52,
+      "positionY": 8,
+      "zoom": 1.16,
+      "focusX": 48,
+      "mobileZoom": 1.02
+    },
+    {
+      "src": "@sculptures/01-spear-deity.jpg",
+      "title": "持矛神像",
+      "positionX": 36,
+      "positionY": 10,
+      "zoom": 1.16,
+      "focusX": 52,
+      "mobileZoom": 1.02
+    },
+    {
+      "src": "@sculptures/06-david-hero.jpg",
+      "title": "大卫",
+      "positionX": 52,
+      "positionY": 40,
+      "zoom": 1.16,
+      "focusX": 52,
+      "mobileZoom": 1.02
+    }
+  ]
+}

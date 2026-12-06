@@ -1,0 +1,596 @@
+/* ============================================================================
+ * WorkBuddy MarbleDust: Monochrome Classical Particle Stylesheet
+ * Dark Default: Smoked Obsidian (#050608) + Silver-Dust Particles
+ * Light Variant: Alabaster Archival (#f4f4f6) + Graphite Stipple Particles
+ * Scope: html.wb-marbledust (fully isolated, instant zero-trace removal)
+ * ============================================================================ */
+
+/* ---------- 1. Design Tokens: Smoked Obsidian (Dark Default) ---------- */
+html.wb-marbledust {
+  --wbmd-bg: #050608;
+  --wbmd-accent: #f4f4f5;
+  --wbmd-accent-strong: #ffffff;
+  --wbmd-accent-text: #090a0d;
+  --wbmd-text-main: #f7f8fa;
+  --wbmd-text-secondary: #c4cad6;
+  --wbmd-text-tertiary: #949ba9;
+
+  --wbmd-sidebar-bg: rgba(8, 9, 13, 0.44);
+  --wbmd-composer-bg: rgba(10, 11, 16, 0.46);
+  --wbmd-modal-bg: rgba(11, 13, 18, 0.88);
+  --wbmd-card-bg: rgba(12, 14, 20, 0.36);
+  --wbmd-card-hover: rgba(22, 25, 34, 0.62);
+  --wbmd-code-bg: rgba(8, 9, 13, 0.62);
+  --wbmd-bubble-bg: rgba(255, 255, 255, 0.10);
+  --conversation-shell-bg: transparent;
+
+  --wbmd-pill-bg: rgba(255, 255, 255, 0.065);
+  --wbmd-pill-hover: rgba(255, 255, 255, 0.13);
+  --wbmd-pill-active-bg: rgba(244, 244, 245, 0.90);
+  --wbmd-pill-active-text: #090a0d;
+
+  --wbmd-border: rgba(255, 255, 255, 0.10);
+  --wbmd-border-strong: rgba(255, 255, 255, 0.24);
+  --wbmd-highlight-top: inset 0 1px 0 rgba(255, 255, 255, 0.11);
+  --wbmd-shadow-panel: 0 10px 34px rgba(0, 0, 0, 0.50), 0 1px 2px rgba(0, 0, 0, 0.36);
+  --wbmd-shadow-float: 0 14px 40px rgba(0, 0, 0, 0.62), 0 2px 6px rgba(0, 0, 0, 0.42);
+  --wbmd-focus-ring: 0 0 0 3px rgba(255, 255, 255, 0.10);
+  --wbmd-hero-shadow: 0 2px 18px rgba(5, 6, 8, 0.96), 0 1px 5px rgba(5, 6, 8, 0.96);
+
+  --wbmd-blur-sheer: blur(5px) saturate(105%);
+  --wbmd-blur-sidebar: blur(10px) saturate(106%);
+  --wbmd-blur-modal: blur(20px) saturate(110%);
+
+  --wbmd-font-sans: "IBM Plex Sans", "HarmonyOS Sans SC", "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+  --wbmd-font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+html.wb-marbledust[data-wb-glass="balanced"] {
+  --wbmd-sidebar-bg: rgba(8, 9, 13, 0.64);
+  --wbmd-composer-bg: rgba(10, 11, 16, 0.68);
+  --wbmd-blur-sheer: blur(8px) saturate(106%);
+}
+
+/* ---------- 2. Design Tokens: Alabaster Archival Monochrome (Light) ---------- */
+html.wb-marbledust[data-wb-skin-mode="light"] {
+  --wbmd-bg: #f4f4f6;
+  --wbmd-accent: #16181d;
+  --wbmd-accent-strong: #000000;
+  --wbmd-accent-text: #ffffff;
+  --wbmd-text-main: #0e1015;
+  --wbmd-text-secondary: #373c47;
+  --wbmd-text-tertiary: #565d6b;
+
+  --wbmd-sidebar-bg: rgba(252, 252, 253, 0.44);
+  --wbmd-composer-bg: rgba(255, 255, 255, 0.44);
+  --wbmd-modal-bg: rgba(252, 252, 253, 0.90);
+  --wbmd-card-bg: rgba(255, 255, 255, 0.42);
+  --wbmd-card-hover: rgba(255, 255, 255, 0.74);
+  --wbmd-code-bg: rgba(255, 255, 255, 0.62);
+  --wbmd-bubble-bg: rgba(17, 19, 24, 0.065);
+  --conversation-shell-bg: transparent;
+
+  --wbmd-pill-bg: rgba(255, 255, 255, 0.44);
+  --wbmd-pill-hover: rgba(255, 255, 255, 0.72);
+  --wbmd-pill-active-bg: rgba(22, 24, 29, 0.92);
+  --wbmd-pill-active-text: #ffffff;
+
+  --wbmd-border: rgba(17, 19, 24, 0.11);
+  --wbmd-border-strong: rgba(17, 19, 24, 0.28);
+  --wbmd-highlight-top: inset 0 1px 0 rgba(255, 255, 255, 0.84);
+  --wbmd-shadow-panel: 0 8px 26px rgba(15, 17, 22, 0.08), 0 1px 2px rgba(15, 17, 22, 0.04);
+  --wbmd-shadow-float: 0 12px 34px rgba(15, 17, 22, 0.12), 0 2px 6px rgba(15, 17, 22, 0.05);
+  --wbmd-focus-ring: 0 0 0 3px rgba(17, 19, 24, 0.08);
+  --wbmd-hero-shadow: 0 1px 16px rgba(244, 244, 246, 0.96), 0 0 28px rgba(244, 244, 246, 0.90);
+}
+
+html.wb-marbledust[data-wb-skin-mode="light"][data-wb-glass="balanced"] {
+  --wbmd-sidebar-bg: rgba(252, 252, 253, 0.64);
+  --wbmd-composer-bg: rgba(255, 255, 255, 0.68);
+}
+
+/* ---------- 3. Particle Background Stage (z-index 0, non-interactive) ---------- */
+html.wb-marbledust #wb-marbledust-bg {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  overflow: hidden !important;
+  background-color: var(--wbmd-bg) !important;
+  transition: background-color 0.42s ease !important;
+}
+
+html.wb-marbledust #wb-marbledust-bg .wbmd-underlay {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  display: block !important;
+  max-width: none !important;
+  opacity: 0;
+  will-change: opacity, transform !important;
+  pointer-events: none !important;
+  user-select: none !important;
+  filter: grayscale(1) contrast(1.06) !important;
+  mix-blend-mode: screen !important;
+}
+
+html.wb-marbledust[data-wb-skin-mode="light"] #wb-marbledust-bg .wbmd-underlay {
+  filter: grayscale(1) invert(1) contrast(1.06) !important;
+  mix-blend-mode: multiply !important;
+}
+
+html.wb-marbledust #wb-marbledust-bg .wbmd-canvas {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+  pointer-events: none !important;
+}
+
+html.wb-marbledust #wb-marbledust-bg .wbmd-vignette {
+  position: absolute !important;
+  inset: 0 !important;
+  pointer-events: none !important;
+  background: radial-gradient(130% 115% at 50% 45%, transparent 58%, rgba(5, 6, 8, 0.46) 100%) !important;
+}
+
+html.wb-marbledust[data-wb-skin-mode="light"] #wb-marbledust-bg .wbmd-vignette {
+  background: radial-gradient(130% 115% at 50% 45%, transparent 60%, rgba(244, 244, 246, 0.36) 100%) !important;
+}
+
+/* ---------- 4. Transparent Application Shell (WorkBuddy 5.2+ & 5.12+) ---------- */
+html.wb-marbledust,
+html.wb-marbledust body {
+  background: transparent !important;
+  -webkit-font-smoothing: antialiased !important;
+}
+
+html.wb-marbledust #root {
+  background: transparent !important;
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+html.wb-marbledust #root > div,
+html.wb-marbledust .teams-container,
+html.wb-marbledust .teams-grid-scroll-content,
+html.wb-marbledust .teams-content-wrapper,
+html.wb-marbledust .teams-main-content,
+html.wb-marbledust .layout-window-frame,
+html.wb-marbledust .layout-window-frame__nav,
+html.wb-marbledust .layout-window-frame__body,
+html.wb-marbledust .layout-window-frame__content,
+html.wb-marbledust .layout-window-frame__row,
+html.wb-marbledust .conversation-shell,
+html.wb-marbledust .claw-workspace,
+html.wb-marbledust .automation-main-page,
+html.wb-marbledust .main-layout-wrapper-pc,
+html.wb-marbledust .wb-feed-virtual-scroll-pc,
+html.wb-marbledust .cr-message-list-viewport,
+html.wb-marbledust .cr-message-list,
+html.wb-marbledust .cr-message-list__content,
+html.wb-marbledust .cr-message-list__bottom-mask,
+html.wb-marbledust .conversation-input-area,
+html.wb-marbledust .conversation-input-area__input-stack,
+html.wb-marbledust .cr-input-container,
+html.wb-marbledust .settings-window-root,
+html.wb-marbledust .detail-panel-container,
+html.wb-marbledust [class*="app-layout"],
+html.wb-marbledust [class*="AppLayout"],
+html.wb-marbledust [class*="layout-container"],
+html.wb-marbledust main,
+html.wb-marbledust [class*="main-content"],
+html.wb-marbledust [class*="page-container"],
+html.wb-marbledust [class*="_gridViewItem_"],
+html.wb-marbledust [class*="_gridView_"],
+html.wb-marbledust [class*="_grid_"],
+html.wb-marbledust .conversation-list,
+html.wb-marbledust [class*="_mainArea_"],
+html.wb-marbledust .wb-home-composer__input-slot,
+html.wb-marbledust .workbuddy-topbar-options,
+html.wb-marbledust .cr-input-toolbar__right {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* ---------- 5. Monochrome Archival Glass Panels ---------- */
+
+/* Left sidebar: whisper-frosted obsidian / alabaster glass */
+html.wb-marbledust .conversation-sidebar,
+html.wb-marbledust .sidebar-next,
+html.wb-marbledust .sidebar-next-body,
+html.wb-marbledust [class*="sidebar-next"] {
+  background-color: var(--wbmd-sidebar-bg) !important;
+  backdrop-filter: var(--wbmd-blur-sidebar) !important;
+  -webkit-backdrop-filter: var(--wbmd-blur-sidebar) !important;
+  border-right: 1px solid var(--wbmd-border) !important;
+  box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.04) !important;
+}
+
+/* Top bar: frameless transparent chrome so sculptures flow uninterrupted to the top edge */
+html.wb-marbledust .workbuddy-topbar {
+  background-color: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-bottom: none !important;
+}
+
+/* Frameless Editorial Hero Header: sculpture glows right behind typography */
+html.wb-marbledust .wb-home-header {
+  background-color: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+html.wb-marbledust .wb-home-header h1,
+html.wb-marbledust .wb-home-header h2,
+html.wb-marbledust .wb-home-header p,
+html.wb-marbledust .wb-home-header [class*="title"],
+html.wb-marbledust .wb-home-header [class*="subtitle"] {
+  text-shadow: var(--wbmd-hero-shadow) !important;
+  letter-spacing: -0.02em !important;
+}
+
+/* Conversation & home wrappers: keep completely clear so particles shine uninterrupted */
+html.wb-marbledust .chat-container,
+html.wb-marbledust .conversation-shell,
+html.wb-marbledust .claw-workspace,
+html.wb-marbledust .automation-main-page,
+html.wb-marbledust .main-layout-wrapper-pc,
+html.wb-marbledust .wb-feed-virtual-scroll-pc,
+html.wb-marbledust .cr-message-list-viewport,
+html.wb-marbledust .cr-message-list,
+html.wb-marbledust .cr-message-list__content,
+html.wb-marbledust .cr-message-list__bottom-mask,
+html.wb-marbledust .conversation-input-area,
+html.wb-marbledust .conversation-input-area__input-stack,
+html.wb-marbledust section.wb-home-composer {
+  background-color: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Secondary sub-page sidebars (Library / Memory / Discover): sheer frosted glass */
+html.wb-marbledust .knowledge-sidebar-pc,
+html.wb-marbledust .memory-sidebar-wrapper-pc {
+  background-color: var(--wbmd-sidebar-bg) !important;
+  backdrop-filter: var(--wbmd-blur-sidebar) !important;
+  -webkit-backdrop-filter: var(--wbmd-blur-sidebar) !important;
+  border-right: 1px solid var(--wbmd-border) !important;
+}
+
+/* Secondary sub-page cards (Library guides, Discover playbooks, Scheduled Task cards): archival sheer cards */
+html.wb-marbledust .wb-home-guide-card-pc,
+html.wb-marbledust .wb-home-guide-playbook-card-pc,
+html.wb-marbledust .atm-template-card,
+html.wb-marbledust .wb-card {
+  background-color: var(--wbmd-card-bg) !important;
+  border: 1px solid var(--wbmd-border) !important;
+  backdrop-filter: var(--wbmd-blur-sheer) !important;
+  -webkit-backdrop-filter: var(--wbmd-blur-sheer) !important;
+  box-shadow: var(--wbmd-highlight-top) !important;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.16s ease !important;
+}
+
+html.wb-marbledust .wb-home-guide-card-pc:hover,
+html.wb-marbledust .wb-home-guide-playbook-card-pc:hover,
+html.wb-marbledust .atm-template-card:hover,
+html.wb-marbledust .wb-card:hover {
+  background-color: var(--wbmd-card-hover) !important;
+  border-color: var(--wbmd-border-strong) !important;
+}
+
+/* Single crisp archival glass layer on the compact input box itself */
+html.wb-marbledust .cr-input-box__main,
+html.wb-marbledust [class*="send-box"] {
+  background-color: var(--wbmd-composer-bg) !important;
+  background-image: none !important;
+  backdrop-filter: var(--wbmd-blur-sidebar) !important;
+  -webkit-backdrop-filter: var(--wbmd-blur-sidebar) !important;
+  border: 1px solid var(--wbmd-border) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--wbmd-highlight-top), var(--wbmd-shadow-panel) !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease !important;
+}
+
+html.wb-marbledust .cr-input-box__main:focus-within,
+html.wb-marbledust [class*="send-box"]:focus-within {
+  border-color: var(--wbmd-border-strong) !important;
+  box-shadow: var(--wbmd-highlight-top), var(--wbmd-shadow-float), var(--wbmd-focus-ring) !important;
+}
+
+html.wb-marbledust .cr-input-container {
+  background-color: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Right workspace / artifact side panel: sheer frosted glass */
+html.wb-marbledust .wb-panel-frame {
+  background-color: var(--wbmd-sidebar-bg) !important;
+  backdrop-filter: var(--wbmd-blur-sidebar) !important;
+  -webkit-backdrop-filter: var(--wbmd-blur-sidebar) !important;
+  border-left: 1px solid var(--wbmd-border) !important;
+}
+
+html.wb-marbledust .wb-home-prompt-list__row,
+html.wb-marbledust .industry-template-switcher__trigger {
+  background-color: var(--wbmd-card-bg) !important;
+  border: 1px solid var(--wbmd-border) !important;
+  backdrop-filter: var(--wbmd-blur-sheer) !important;
+  -webkit-backdrop-filter: var(--wbmd-blur-sheer) !important;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.16s ease !important;
+}
+
+html.wb-marbledust .wb-home-prompt-list__row:hover,
+html.wb-marbledust .industry-template-switcher__trigger:hover {
+  background-color: var(--wbmd-card-hover) !important;
+  border-color: var(--wbmd-border-strong) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Modals, Popovers, Dropdowns */
+html.wb-marbledust [class*="modal"],
+html.wb-marbledust [class*="popover"],
+html.wb-marbledust [class*="dropdown"] {
+  background-color: var(--wbmd-modal-bg) !important;
+  backdrop-filter: var(--wbmd-blur-modal) !important;
+  -webkit-backdrop-filter: var(--wbmd-blur-modal) !important;
+  border: 1px solid var(--wbmd-border) !important;
+  border-radius: 14px !important;
+  box-shadow: var(--wbmd-highlight-top), var(--wbmd-shadow-float) !important;
+}
+
+/* ---------- 6. Controls, Tabs, Session Cards, Messages & Code Blocks ---------- */
+/* Explicit monochrome foreground tokens guarantee crisp readability in both modes even when toggled independently */
+html.wb-marbledust .conversation-sidebar,
+html.wb-marbledust .conversation-sidebar button,
+html.wb-marbledust .conversation-sidebar span,
+html.wb-marbledust .conversation-sidebar a,
+html.wb-marbledust .workbuddy-topbar,
+html.wb-marbledust .workbuddy-topbar button,
+html.wb-marbledust .wb-home-header,
+html.wb-marbledust .wb-home-header h1,
+html.wb-marbledust .wb-home-header h2,
+html.wb-marbledust .wb-home-prompt-list__row,
+html.wb-marbledust .quick-actions__item,
+html.wb-marbledust .cr-input-box__main,
+html.wb-marbledust .cr-input-box__main textarea,
+html.wb-marbledust .cr-input-box__main button,
+html.wb-marbledust .cr-message-list__content {
+  color: var(--wbmd-text-main) !important;
+}
+
+html.wb-marbledust .conversation-sidebar [class*="empty"],
+html.wb-marbledust .conversation-sidebar [class*="sub"],
+html.wb-marbledust .conversation-sidebar [class*="time"],
+html.wb-marbledust .conversation-sidebar [class*="version"],
+html.wb-marbledust .cr-input-box__main textarea::placeholder {
+  color: var(--wbmd-text-tertiary) !important;
+}
+
+html.wb-marbledust .conversation-list-tab-button,
+html.wb-marbledust .conversation-item,
+html.wb-marbledust .wb-scene-tabs__pill,
+html.wb-marbledust .quick-actions__item,
+html.wb-marbledust .collapsible-section-header {
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.16s ease !important;
+}
+
+html.wb-marbledust .conversation-list-tab-button.active,
+html.wb-marbledust .conversation-list-tab-button[aria-selected="true"],
+html.wb-marbledust .conversation-agent-card[class*="_selected_"] {
+  background-color: var(--wbmd-pill-hover) !important;
+  border: 1px solid var(--wbmd-border-strong) !important;
+  border-radius: 10px !important;
+  backdrop-filter: var(--wbmd-blur-sheer) !important;
+  -webkit-backdrop-filter: var(--wbmd-blur-sheer) !important;
+  box-shadow: var(--wbmd-highlight-top) !important;
+}
+
+html.wb-marbledust .conversation-list-tab-button:not(.active):hover,
+html.wb-marbledust .conversation-item:hover {
+  background-color: var(--wbmd-pill-bg) !important;
+  border-radius: 8px !important;
+}
+
+html.wb-marbledust .wb-scene-tabs__pill {
+  background-color: var(--wbmd-pill-bg) !important;
+  border: 1px solid var(--wbmd-border) !important;
+  border-radius: 9px !important;
+  backdrop-filter: var(--wbmd-blur-sheer) !important;
+  -webkit-backdrop-filter: var(--wbmd-blur-sheer) !important;
+}
+
+html.wb-marbledust .wb-scene-tabs__pill--active,
+html.wb-marbledust .wb-scene-tabs__pill[aria-selected="true"] {
+  background-color: var(--wbmd-pill-active-bg) !important;
+  border: 1px solid var(--wbmd-border-strong) !important;
+  color: var(--wbmd-pill-active-text) !important;
+  box-shadow: var(--wbmd-highlight-top), 0 4px 14px rgba(0, 0, 0, 0.22) !important;
+}
+
+html.wb-marbledust .quick-actions__item {
+  background-color: var(--wbmd-card-bg) !important;
+  border: 1px solid var(--wbmd-border) !important;
+  border-radius: 10px !important;
+  backdrop-filter: var(--wbmd-blur-sheer) !important;
+  -webkit-backdrop-filter: var(--wbmd-blur-sheer) !important;
+  box-shadow: var(--wbmd-highlight-top) !important;
+}
+
+html.wb-marbledust .quick-actions__item:hover {
+  background-color: var(--wbmd-card-hover) !important;
+  border-color: var(--wbmd-border-strong) !important;
+  transform: translateY(-1px) !important;
+}
+
+html.wb-marbledust .collapsible-section-header {
+  background-color: var(--wbmd-pill-bg) !important;
+  border: 1px solid var(--wbmd-border) !important;
+  border-radius: 8px !important;
+  backdrop-filter: var(--wbmd-blur-sheer) !important;
+  -webkit-backdrop-filter: var(--wbmd-blur-sheer) !important;
+}
+
+html.wb-marbledust .collapsible-section-header:hover {
+  background-color: var(--wbmd-pill-hover) !important;
+}
+
+html.wb-marbledust [class*="_userMessageBubble_"] {
+  background-color: var(--wbmd-bubble-bg) !important;
+  border: 1px solid var(--wbmd-border) !important;
+  border-radius: 12px !important;
+  backdrop-filter: var(--wbmd-blur-sheer) !important;
+  -webkit-backdrop-filter: var(--wbmd-blur-sheer) !important;
+  box-shadow: var(--wbmd-highlight-top) !important;
+}
+
+html.wb-marbledust .cr-message-list__content {
+  text-shadow: 0 0 6px var(--wbmd-bg), 0 1px 12px var(--wbmd-bg) !important;
+}
+
+html.wb-marbledust .cb-markdown pre {
+  background-color: var(--wbmd-code-bg) !important;
+  border: 1px solid var(--wbmd-border) !important;
+  border-radius: 11px !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  font-family: var(--wbmd-font-mono) !important;
+  text-shadow: none !important;
+}
+
+html.wb-marbledust .cb-markdown table {
+  background-color: var(--wbmd-card-bg) !important;
+  border: 1px solid var(--wbmd-border) !important;
+  border-radius: 10px !important;
+}
+
+/* Monochrome Scrollbars */
+html.wb-marbledust ::-webkit-scrollbar {
+  width: 9px !important;
+  height: 9px !important;
+}
+
+html.wb-marbledust ::-webkit-scrollbar-track,
+html.wb-marbledust ::-webkit-scrollbar-corner {
+  background: transparent !important;
+}
+
+html.wb-marbledust ::-webkit-scrollbar-thumb {
+  background: rgba(155, 162, 176, 0.30) !important;
+  border-radius: 5px !important;
+  border: 2px solid transparent !important;
+  background-clip: content-box !important;
+}
+
+html.wb-marbledust ::-webkit-scrollbar-thumb:hover {
+  background: rgba(155, 162, 176, 0.52) !important;
+  background-clip: content-box !important;
+}
+
+/* ---------- 7. Ultra-Clean Minimal Floating Controller Pill ---------- */
+html.wb-marbledust #wb-marbledust-switcher.wbmd-switcher {
+  position: fixed !important;
+  bottom: 14px !important;
+  z-index: 9999 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 2px !important;
+  height: 28px !important;
+  padding: 0 6px !important;
+  border-radius: 999px !important;
+  background: var(--wbmd-sidebar-bg) !important;
+  backdrop-filter: blur(12px) saturate(110%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(110%) !important;
+  border: 1px solid var(--wbmd-border) !important;
+  box-shadow: var(--wbmd-highlight-top), var(--wbmd-shadow-panel) !important;
+  color: var(--wbmd-text-secondary) !important;
+  font-family: var(--wbmd-font-sans) !important;
+  opacity: 0.46 !important;
+  transition: opacity 0.2s ease, border-color 0.2s ease, transform 0.2s ease !important;
+  user-select: none !important;
+}
+
+html.wb-marbledust #wb-marbledust-switcher.wbmd-switcher--bottom-right {
+  right: 16px !important;
+  left: auto !important;
+}
+
+html.wb-marbledust #wb-marbledust-switcher.wbmd-switcher--bottom-left {
+  left: 16px !important;
+  right: auto !important;
+}
+
+html.wb-marbledust #wb-marbledust-switcher.wbmd-switcher:hover,
+html.wb-marbledust #wb-marbledust-switcher.wbmd-switcher:focus-within {
+  opacity: 0.98 !important;
+  border-color: var(--wbmd-border-strong) !important;
+}
+
+html.wb-marbledust #wb-marbledust-switcher .wbmd-switcher__label-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  height: 22px !important;
+  padding: 0 6px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  color: var(--wbmd-text-main) !important;
+  cursor: pointer !important;
+  transition: background-color 0.16s ease !important;
+}
+
+html.wb-marbledust #wb-marbledust-switcher .wbmd-switcher__label-btn:hover {
+  background: var(--wbmd-pill-hover) !important;
+}
+
+html.wb-marbledust #wb-marbledust-switcher .wbmd-switcher__index {
+  font-family: var(--wbmd-font-mono) !important;
+  font-size: 10.5px !important;
+  font-weight: 500 !important;
+  color: var(--wbmd-text-tertiary) !important;
+  letter-spacing: 0.02em !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+html.wb-marbledust #wb-marbledust-switcher .wbmd-switcher__title {
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  color: var(--wbmd-text-main) !important;
+  white-space: nowrap !important;
+}
+
+html.wb-marbledust #wb-marbledust-switcher .wbmd-switcher__sep {
+  display: inline-block !important;
+  width: 1px !important;
+  height: 11px !important;
+  margin: 0 3px !important;
+  background: var(--wbmd-border-strong) !important;
+  opacity: 0.65 !important;
+}
+
+html.wb-marbledust #wb-marbledust-switcher .wbmd-switcher__btn {
+  display: inline-grid !important;
+  place-items: center !important;
+  width: 20px !important;
+  height: 20px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  color: var(--wbmd-text-secondary) !important;
+  cursor: pointer !important;
+  transition: background-color 0.16s ease, color 0.16s ease !important;
+}
+
+html.wb-marbledust #wb-marbledust-switcher .wbmd-switcher__btn:hover {
+  background: var(--wbmd-pill-hover) !important;
+  color: var(--wbmd-text-main) !important;
+}
