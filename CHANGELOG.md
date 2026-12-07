@@ -2,6 +2,16 @@
 
 All notable changes to **WorkBuddy MarbleDust** are documented in this file.
 
+## [1.1.0] - 2026-12-07
+
+### Added
+- Dual-mode editorial conversation typography, semantic highlights, and syntax-highlighted code palettes in `assets/skin.css` (supporting both WorkBuddy 5.12 `.cr-markdown` / `.cr-code-like-box` / Prism `.token.*` and WorkBuddy 5.2+ `.cb-markdown` / Highlight.js `.hljs-*`).
+- Distinct high-contrast color hierarchies for Smoked Obsidian Dark and Alabaster Archival Light modes: accented H2 bars, bold emphasis chips, italic tints, mark highlights, emerald inline-code pills, azure clickable file-path chips, frosted amber blockquotes, reasoning drawers, zebra-striped frosted tables, and curated syntax palettes.
+- Dark and light conversation preview screenshots (`docs/images/preview-chat-dark.png`, `docs/images/preview-chat-light.png`).
+
+### Fixed
+- Synced WorkBuddy 5.12 `.agent-ui-theme` and `.cr-theme[data-cr-theme]` theme containers in `assets/renderer-inject.js` alongside explicit sidebar/topbar contrast rules so toggling between Dark and Light modes flips all native conversation controls, icons, and sidebar titles cleanly.
+
 ## [1.0.0] - 2026-12-06
 
 ### Added

@@ -86,11 +86,20 @@
       var isDark = mode === 'dark';
       var addList = isDark ? ['dark', 'cb-dark', 'vscode-dark'] : ['light', 'cb-light', 'vscode-light'];
       var remList = isDark ? ['light', 'cb-light', 'vscode-light'] : ['dark', 'cb-dark', 'vscode-dark'];
-      remList.forEach(function (c) { root.classList.remove(c); body.classList.remove(c); });
-      addList.forEach(function (c) { root.classList.add(c); body.classList.add(c); });
+      var targets = [root, body];
+      var themeRoots = document.querySelectorAll('.agent-ui-theme');
+      for (var t = 0; t < themeRoots.length; t++) targets.push(themeRoots[t]);
+      targets.forEach(function (el) {
+        remList.forEach(function (c) { el.classList.remove(c); });
+        addList.forEach(function (c) { el.classList.add(c); });
+      });
       root.setAttribute('data-theme', mode);
       root.style.colorScheme = mode;
       root.setAttribute('data-wb-skin-mode', mode);
+      var crThemes = document.querySelectorAll('.cr-theme[data-cr-theme]');
+      for (var i = 0; i < crThemes.length; i++) {
+        crThemes[i].setAttribute('data-cr-theme', mode);
+      }
     } finally {
       setTimeout(function () { applyingHostTheme = false; }, 30);
     }
@@ -229,6 +238,26 @@
       if (document.documentElement.getAttribute('data-wb-skin-mode') !== nextMode) {
         document.documentElement.setAttribute('data-wb-skin-mode', nextMode);
         if (engine && engine.setMode) engine.setMode(nextMode);
+      }
+    }
+    var activeMode = document.documentElement.getAttribute('data-wb-skin-mode');
+    if (activeMode === 'dark' || activeMode === 'light') {
+      var isDarkActive = activeMode === 'dark';
+      var themeNodes = document.querySelectorAll('.agent-ui-theme');
+      for (var tn = 0; tn < themeNodes.length; tn++) {
+        var needsSync = isDarkActive
+          ? !themeNodes[tn].classList.contains('dark') || themeNodes[tn].classList.contains('light')
+          : !themeNodes[tn].classList.contains('light') || themeNodes[tn].classList.contains('dark');
+        if (needsSync) {
+          syncHostAppearance(activeMode);
+          break;
+        }
+      }
+      var crThemes = document.querySelectorAll('.cr-theme[data-cr-theme]');
+      for (var k = 0; k < crThemes.length; k++) {
+        if (crThemes[k].getAttribute('data-cr-theme') !== activeMode) {
+          crThemes[k].setAttribute('data-cr-theme', activeMode);
+        }
       }
     }
     if (!document.getElementById(BG_ID) || !document.getElementById(STYLE_ID) ||

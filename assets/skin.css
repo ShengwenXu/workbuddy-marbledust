@@ -41,8 +41,58 @@ html.wb-marbledust {
   --wbmd-blur-sidebar: blur(10px) saturate(106%);
   --wbmd-blur-modal: blur(20px) saturate(110%);
 
-  --wbmd-font-sans: "IBM Plex Sans", "HarmonyOS Sans SC", "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
-  --wbmd-font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --wbmd-font-sans: "Inter", "IBM Plex Sans", "HarmonyOS Sans SC", "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+  --wbmd-font-mono: "JetBrains Mono", "IBM Plex Mono", "SF Mono", "Cascadia Code", ui-monospace, Menlo, Consolas, monospace;
+
+  /* Editorial Reading & Syntax Palette (Smoked Obsidian Dark) */
+  --wbmd-prose-text: #ebedf2;
+  --wbmd-prose-heading: #ffffff;
+  --wbmd-prose-h2-bar: #7dd3fc;
+  --wbmd-prose-h3: #dbeafe;
+  --wbmd-prose-h4: #cbd5e1;
+  --wbmd-prose-strong: #fde68a;
+  --wbmd-prose-strong-bg: rgba(253, 230, 138, 0.085);
+  --wbmd-prose-em: #d8b4fe;
+  --wbmd-prose-mark-bg: rgba(251, 191, 36, 0.22);
+  --wbmd-prose-mark-fg: #fef3c7;
+  --wbmd-prose-mark-border: rgba(251, 191, 36, 0.45);
+  --wbmd-prose-link: #60a5fa;
+  --wbmd-prose-link-hover: #93c5fd;
+  --wbmd-prose-link-underline: rgba(96, 165, 250, 0.40);
+  --wbmd-prose-marker: #7dd3fc;
+  --wbmd-prose-hr: rgba(255, 255, 255, 0.13);
+  --wbmd-inline-code-fg: #6ee7b7;
+  --wbmd-inline-code-bg: rgba(16, 185, 129, 0.13);
+  --wbmd-inline-code-border: rgba(110, 231, 183, 0.24);
+  --wbmd-path-fg: #7dd3fc;
+  --wbmd-path-bg: rgba(56, 189, 248, 0.13);
+  --wbmd-path-border: rgba(125, 211, 252, 0.28);
+  --wbmd-path-hover-bg: rgba(56, 189, 248, 0.22);
+  --wbmd-quote-bg: rgba(14, 17, 24, 0.56);
+  --wbmd-quote-bar: #f59e0b;
+  --wbmd-quote-text: #d7dce6;
+  --wbmd-reasoning-bar: rgba(167, 139, 250, 0.56);
+  --wbmd-reasoning-text: #a5aec0;
+  --wbmd-code-surface: rgba(9, 11, 17, 0.84);
+  --wbmd-code-header: rgba(255, 255, 255, 0.045);
+  --wbmd-code-lang: #7dd3fc;
+  --wbmd-code-copied: #34d399;
+  --wbmd-table-bg: rgba(10, 12, 18, 0.72);
+  --wbmd-table-head: rgba(255, 255, 255, 0.065);
+  --wbmd-table-stripe: rgba(255, 255, 255, 0.025);
+  --wbmd-table-hover: rgba(125, 211, 252, 0.075);
+  --wbmd-selection-bg: rgba(125, 211, 252, 0.26);
+
+  --wbmd-syn-fg: #e2e8f0;
+  --wbmd-syn-comment: #7c89a3;
+  --wbmd-syn-keyword: #c084fc;
+  --wbmd-syn-entity: #60a5fa;
+  --wbmd-syn-constant: #fbbf24;
+  --wbmd-syn-string: #34d399;
+  --wbmd-syn-builtin: #fb923c;
+  --wbmd-syn-tag: #22d3ee;
+  --wbmd-syn-deleted: #fb7185;
+  --wbmd-syn-punct: #94a3b8;
 }
 
 html.wb-marbledust[data-wb-glass="balanced"] {
@@ -82,6 +132,56 @@ html.wb-marbledust[data-wb-skin-mode="light"] {
   --wbmd-shadow-float: 0 12px 34px rgba(15, 17, 22, 0.12), 0 2px 6px rgba(15, 17, 22, 0.05);
   --wbmd-focus-ring: 0 0 0 3px rgba(17, 19, 24, 0.08);
   --wbmd-hero-shadow: 0 1px 16px rgba(244, 244, 246, 0.96), 0 0 28px rgba(244, 244, 246, 0.90);
+
+  /* Editorial Reading & Syntax Palette (Alabaster Archival Light) */
+  --wbmd-prose-text: #1b1f27;
+  --wbmd-prose-heading: #0b0e14;
+  --wbmd-prose-h2-bar: #0284c7;
+  --wbmd-prose-h3: #1e3a5f;
+  --wbmd-prose-h4: #334155;
+  --wbmd-prose-strong: #85340b;
+  --wbmd-prose-strong-bg: rgba(254, 243, 199, 0.86);
+  --wbmd-prose-em: #6d28d9;
+  --wbmd-prose-mark-bg: rgba(254, 240, 138, 0.82);
+  --wbmd-prose-mark-fg: #451a03;
+  --wbmd-prose-mark-border: rgba(217, 119, 6, 0.50);
+  --wbmd-prose-link: #0369a1;
+  --wbmd-prose-link-hover: #075985;
+  --wbmd-prose-link-underline: rgba(3, 105, 161, 0.36);
+  --wbmd-prose-marker: #0284c7;
+  --wbmd-prose-hr: rgba(15, 23, 42, 0.12);
+  --wbmd-inline-code-fg: #047857;
+  --wbmd-inline-code-bg: rgba(236, 253, 245, 0.90);
+  --wbmd-inline-code-border: rgba(5, 150, 105, 0.32);
+  --wbmd-path-fg: #0369a1;
+  --wbmd-path-bg: rgba(224, 242, 254, 0.90);
+  --wbmd-path-border: rgba(2, 132, 199, 0.32);
+  --wbmd-path-hover-bg: rgba(186, 230, 253, 0.95);
+  --wbmd-quote-bg: rgba(255, 255, 255, 0.72);
+  --wbmd-quote-bar: #d97706;
+  --wbmd-quote-text: #334155;
+  --wbmd-reasoning-bar: rgba(109, 40, 217, 0.42);
+  --wbmd-reasoning-text: #475569;
+  --wbmd-code-surface: rgba(255, 255, 255, 0.86);
+  --wbmd-code-header: rgba(15, 23, 42, 0.045);
+  --wbmd-code-lang: #0369a1;
+  --wbmd-code-copied: #059669;
+  --wbmd-table-bg: rgba(255, 255, 255, 0.82);
+  --wbmd-table-head: rgba(15, 23, 42, 0.055);
+  --wbmd-table-stripe: rgba(15, 23, 42, 0.025);
+  --wbmd-table-hover: rgba(2, 132, 199, 0.06);
+  --wbmd-selection-bg: rgba(2, 132, 199, 0.18);
+
+  --wbmd-syn-fg: #1e293b;
+  --wbmd-syn-comment: #64748b;
+  --wbmd-syn-keyword: #7e22ce;
+  --wbmd-syn-entity: #0369a1;
+  --wbmd-syn-constant: #b45309;
+  --wbmd-syn-string: #047857;
+  --wbmd-syn-builtin: #c2410c;
+  --wbmd-syn-tag: #0e7490;
+  --wbmd-syn-deleted: #be123c;
+  --wbmd-syn-punct: #475569;
 }
 
 html.wb-marbledust[data-wb-skin-mode="light"][data-wb-glass="balanced"] {
@@ -352,7 +452,14 @@ html.wb-marbledust .conversation-sidebar,
 html.wb-marbledust .conversation-sidebar button,
 html.wb-marbledust .conversation-sidebar span,
 html.wb-marbledust .conversation-sidebar a,
+html.wb-marbledust .conversation-sidebar svg,
+html.wb-marbledust .conversation-agent-card,
+html.wb-marbledust .conversation-agent-card span,
+html.wb-marbledust .conversation-section-label,
+html.wb-marbledust .conversation-section-label-text,
 html.wb-marbledust .workbuddy-topbar,
+html.wb-marbledust .workbuddy-topbar div,
+html.wb-marbledust .workbuddy-topbar span,
 html.wb-marbledust .workbuddy-topbar button,
 html.wb-marbledust .wb-home-header,
 html.wb-marbledust .wb-home-header h1,
@@ -364,6 +471,19 @@ html.wb-marbledust .cr-input-box__main textarea,
 html.wb-marbledust .cr-input-box__main button,
 html.wb-marbledust .cr-message-list__content {
   color: var(--wbmd-text-main) !important;
+}
+
+html.wb-marbledust .conversation-section-header,
+html.wb-marbledust .conversation-section-label,
+html.wb-marbledust .collapsible-section-header {
+  background-color: var(--wbmd-pill-bg) !important;
+  color: var(--wbmd-text-main) !important;
+}
+
+html.wb-marbledust .conversation-agent-card [class*="_title_"],
+html.wb-marbledust .conversation-agent-card [class*="_titleFade_"] {
+  color: var(--wbmd-text-main) !important;
+  -webkit-text-fill-color: var(--wbmd-text-main) !important;
 }
 
 html.wb-marbledust .conversation-sidebar [class*="empty"],
@@ -442,33 +562,425 @@ html.wb-marbledust .collapsible-section-header:hover {
   background-color: var(--wbmd-pill-hover) !important;
 }
 
-html.wb-marbledust [class*="_userMessageBubble_"] {
+html.wb-marbledust [class*="_userMessageBubble_"],
+html.wb-marbledust .cr-self-bubble {
   background-color: var(--wbmd-bubble-bg) !important;
+  color: var(--wbmd-text-main) !important;
   border: 1px solid var(--wbmd-border) !important;
-  border-radius: 12px !important;
+  border-radius: 14px 14px 4px 14px !important;
   backdrop-filter: var(--wbmd-blur-sheer) !important;
   -webkit-backdrop-filter: var(--wbmd-blur-sheer) !important;
   box-shadow: var(--wbmd-highlight-top) !important;
+  font-family: var(--wbmd-font-sans) !important;
+  text-shadow: none !important;
+}
+
+html.wb-marbledust[data-wb-skin-mode="light"] .cr-self-bubble,
+html.wb-marbledust[data-wb-skin-mode="light"] [class*="_userMessageBubble_"] {
+  background-color: rgba(255, 255, 255, 0.72) !important;
+  border-color: rgba(15, 23, 42, 0.13) !important;
 }
 
 html.wb-marbledust .cr-message-list__content {
   text-shadow: 0 0 6px var(--wbmd-bg), 0 1px 12px var(--wbmd-bg) !important;
 }
 
-html.wb-marbledust .cb-markdown pre {
-  background-color: var(--wbmd-code-bg) !important;
-  border: 1px solid var(--wbmd-border) !important;
-  border-radius: 11px !important;
-  backdrop-filter: blur(8px) !important;
-  -webkit-backdrop-filter: blur(8px) !important;
-  font-family: var(--wbmd-font-mono) !important;
+html.wb-marbledust[data-wb-skin-mode="light"] .cr-message-list__content {
+  text-shadow: 0 0 8px rgba(244, 244, 246, 0.98), 0 0 18px rgba(244, 244, 246, 0.90) !important;
+}
+
+/* ---------- 6.5 Conversation Typography, Semantic Highlights & Syntax Coloring ---------- */
+
+/* Sync WorkBuddy native .cr-theme syntax variables so Prism tokens inherit our palette */
+html.wb-marbledust .cr-theme {
+  --cr-font-family: var(--wbmd-font-sans);
+  --cr-font-mono: var(--wbmd-font-mono);
+  --cr-md-text-color: var(--wbmd-prose-text);
+  --cr-text-primary: var(--wbmd-prose-text);
+  --cr-text-secondary: var(--wbmd-text-secondary);
+  --cr-text-tertiary: var(--wbmd-text-tertiary);
+  --cr-text-link: var(--wbmd-prose-link);
+  --cr-text-link-hover: var(--wbmd-prose-link-hover);
+  --cr-symbol-color: var(--wbmd-path-fg);
+  --cr-symbol-background: var(--wbmd-path-bg);
+  --cr-symbol-hover-background: var(--wbmd-path-hover-bg);
+  --cr-bg-code-inline: var(--wbmd-inline-code-bg);
+  --cr-code-fg: var(--wbmd-syn-fg);
+  --cr-code-comment: var(--wbmd-syn-comment);
+  --cr-code-keyword: var(--wbmd-syn-keyword);
+  --cr-code-entity: var(--wbmd-syn-entity);
+  --cr-code-constant: var(--wbmd-syn-constant);
+  --cr-code-string: var(--wbmd-syn-string);
+  --cr-code-builtin: var(--wbmd-syn-builtin);
+  --cr-code-tag: var(--wbmd-syn-tag);
+}
+
+html.wb-marbledust .cr-markdown ::selection,
+html.wb-marbledust .cb-markdown ::selection {
+  background-color: var(--wbmd-selection-bg) !important;
+}
+
+/* Base prose rhythm and typographic refinement */
+html.wb-marbledust .cr-markdown,
+html.wb-marbledust .cb-markdown,
+html.wb-marbledust .openui-markdown-renderer {
+  font-family: var(--wbmd-font-sans) !important;
+  color: var(--wbmd-prose-text) !important;
+  line-height: 1.78 !important;
+  letter-spacing: 0.01em !important;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11" !important;
+  text-rendering: optimizeLegibility !important;
+}
+
+/* Headings hierarchy with subtle editorial accents */
+html.wb-marbledust .cr-markdown h1,
+html.wb-marbledust .cb-markdown h1 {
+  color: var(--wbmd-prose-heading) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.025em !important;
+  line-height: 1.35 !important;
+  padding-bottom: 6px !important;
+  border-bottom: 1px solid var(--wbmd-prose-hr) !important;
+}
+
+html.wb-marbledust .cr-markdown h2,
+html.wb-marbledust .cb-markdown h2 {
+  color: var(--wbmd-prose-heading) !important;
+  font-size: 1.08em !important;
+  font-weight: 650 !important;
+  letter-spacing: -0.018em !important;
+  line-height: 1.42 !important;
+  padding-left: 10px !important;
+  border-left: 3px solid var(--wbmd-prose-h2-bar) !important;
+  margin-top: 18px !important;
+  margin-bottom: 8px !important;
+}
+
+html.wb-marbledust .cr-markdown h3,
+html.wb-marbledust .cb-markdown h3 {
+  color: var(--wbmd-prose-h3) !important;
+  font-size: 1.01em !important;
+  font-weight: 650 !important;
+  letter-spacing: -0.012em !important;
+  margin-top: 14px !important;
+  margin-bottom: 6px !important;
+}
+
+html.wb-marbledust .cr-markdown h4,
+html.wb-marbledust .cr-markdown h5,
+html.wb-marbledust .cr-markdown h6,
+html.wb-marbledust .cb-markdown h4,
+html.wb-marbledust .cb-markdown h5,
+html.wb-marbledust .cb-markdown h6 {
+  color: var(--wbmd-prose-h4) !important;
+  font-weight: 600 !important;
+}
+
+/* Semantic text emphasis: Bold highlight, Italic tint, Mark glow, Links & List markers */
+html.wb-marbledust .cr-markdown strong,
+html.wb-marbledust .cr-markdown b,
+html.wb-marbledust .cb-markdown strong,
+html.wb-marbledust .cb-markdown b {
+  color: var(--wbmd-prose-strong) !important;
+  background-color: var(--wbmd-prose-strong-bg) !important;
+  font-weight: 650 !important;
+  padding: 0.04em 0.26em !important;
+  border-radius: 4px !important;
+  box-decoration-break: clone !important;
+  -webkit-box-decoration-break: clone !important;
+}
+
+html.wb-marbledust .cr-markdown em,
+html.wb-marbledust .cr-markdown i,
+html.wb-marbledust .cb-markdown em,
+html.wb-marbledust .cb-markdown i {
+  color: var(--wbmd-prose-em) !important;
+  font-style: italic !important;
+}
+
+html.wb-marbledust .cr-markdown mark,
+html.wb-marbledust .cb-markdown mark {
+  background-color: var(--wbmd-prose-mark-bg) !important;
+  color: var(--wbmd-prose-mark-fg) !important;
+  border-bottom: 1px solid var(--wbmd-prose-mark-border) !important;
+  padding: 0.05em 0.3em !important;
+  border-radius: 4px !important;
   text-shadow: none !important;
 }
 
-html.wb-marbledust .cb-markdown table {
-  background-color: var(--wbmd-card-bg) !important;
+html.wb-marbledust .cr-markdown a,
+html.wb-marbledust .cb-markdown a {
+  color: var(--wbmd-prose-link) !important;
+  text-decoration: underline !important;
+  text-decoration-color: var(--wbmd-prose-link-underline) !important;
+  text-underline-offset: 3px !important;
+  text-decoration-thickness: 1px !important;
+  transition: color 0.16s ease, text-decoration-color 0.16s ease !important;
+}
+
+html.wb-marbledust .cr-markdown a:hover,
+html.wb-marbledust .cb-markdown a:hover {
+  color: var(--wbmd-prose-link-hover) !important;
+  text-decoration-color: var(--wbmd-prose-link-hover) !important;
+}
+
+html.wb-marbledust .cr-markdown ul li::marker,
+html.wb-marbledust .cr-markdown ol li::marker,
+html.wb-marbledust .cb-markdown ul li::marker,
+html.wb-marbledust .cb-markdown ol li::marker {
+  color: var(--wbmd-prose-marker) !important;
+  font-weight: 600 !important;
+}
+
+html.wb-marbledust .cr-markdown hr,
+html.wb-marbledust .cb-markdown hr {
+  border-top: 1px solid var(--wbmd-prose-hr) !important;
+}
+
+html.wb-marbledust .cr-markdown kbd,
+html.wb-marbledust .cb-markdown kbd {
+  font-family: var(--wbmd-font-mono) !important;
+  font-size: 0.84em !important;
+  color: var(--wbmd-text-main) !important;
+  background-color: var(--wbmd-pill-bg) !important;
+  border: 1px solid var(--wbmd-border-strong) !important;
+  border-bottom-width: 2px !important;
+  border-radius: 5px !important;
+  padding: 1px 6px !important;
+  text-shadow: none !important;
+}
+
+/* Inline code pills & clickable workspace path chips */
+html.wb-marbledust .cr-markdown :not(pre) > code,
+html.wb-marbledust .cb-markdown :not(pre) > code,
+html.wb-marbledust .cr-inline-code,
+html.wb-marbledust .sc-inline-code {
+  font-family: var(--wbmd-font-mono) !important;
+  font-size: 0.88em !important;
+  font-weight: 500 !important;
+  color: var(--wbmd-inline-code-fg) !important;
+  background-color: var(--wbmd-inline-code-bg) !important;
+  border: 1px solid var(--wbmd-inline-code-border) !important;
+  border-radius: 5px !important;
+  padding: 0.08em 0.42em !important;
+  text-shadow: none !important;
+}
+
+html.wb-marbledust .cr-markdown code.cr-clickable-path {
+  color: var(--wbmd-path-fg) !important;
+  background-color: var(--wbmd-path-bg) !important;
+  border: 1px solid var(--wbmd-path-border) !important;
+}
+
+html.wb-marbledust .cr-markdown code.cr-clickable-path:hover {
+  background-color: var(--wbmd-path-hover-bg) !important;
+  border-color: var(--wbmd-path-fg) !important;
+}
+
+/* Blockquotes & reasoning/thinking drawers */
+html.wb-marbledust .cr-blockquote,
+html.wb-marbledust .cr-markdown blockquote,
+html.wb-marbledust .cb-markdown blockquote {
+  background-color: var(--wbmd-quote-bg) !important;
   border: 1px solid var(--wbmd-border) !important;
-  border-radius: 10px !important;
+  border-left: 3px solid var(--wbmd-quote-bar) !important;
+  border-radius: 4px 10px 10px 4px !important;
+  color: var(--wbmd-quote-text) !important;
+  padding: 10px 14px !important;
+  backdrop-filter: var(--wbmd-blur-sheer) !important;
+  -webkit-backdrop-filter: var(--wbmd-blur-sheer) !important;
+  box-shadow: var(--wbmd-highlight-top) !important;
+  text-shadow: none !important;
+}
+
+html.wb-marbledust .cr-reasoning .cr-collapse__content-inner {
+  border-left: 3px solid var(--wbmd-reasoning-bar) !important;
+  color: var(--wbmd-reasoning-text) !important;
+  background-color: var(--wbmd-card-bg) !important;
+  border-radius: 0 8px 8px 0 !important;
+  padding: 8px 12px !important;
+  text-shadow: none !important;
+}
+
+/* Tables (WorkBuddy 5.12 .cr-table-block & legacy .cb-markdown table) */
+html.wb-marbledust .cr-table-block__scroller,
+html.wb-marbledust .cb-markdown table {
+  background-color: var(--wbmd-table-bg) !important;
+  border: 1px solid var(--wbmd-border) !important;
+  border-radius: 12px !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  box-shadow: var(--wbmd-highlight-top), var(--wbmd-shadow-panel) !important;
+  text-shadow: none !important;
+}
+
+html.wb-marbledust .cr-table-block__scroller th,
+html.wb-marbledust .cb-markdown thead th {
+  background-color: var(--wbmd-table-head) !important;
+  color: var(--wbmd-prose-heading) !important;
+  border-color: var(--wbmd-border) !important;
+  font-weight: 650 !important;
+}
+
+html.wb-marbledust .cr-table-block__scroller td,
+html.wb-marbledust .cb-markdown tbody td {
+  color: var(--wbmd-prose-text) !important;
+  border-color: var(--wbmd-border) !important;
+}
+
+html.wb-marbledust .cr-table-block__scroller tbody tr:nth-child(even),
+html.wb-marbledust .cb-markdown tbody tr:nth-child(even) {
+  background-color: var(--wbmd-table-stripe) !important;
+}
+
+html.wb-marbledust .cr-table-block__scroller tbody tr:hover,
+html.wb-marbledust .cb-markdown tbody tr:hover {
+  background-color: var(--wbmd-table-hover) !important;
+}
+
+/* Code blocks: frosted glass frame, distinct header bar, crisp monospace typography */
+html.wb-marbledust .cr-code-like-box,
+html.wb-marbledust .cb-markdown pre,
+html.wb-marbledust .openui-code-block-wrapper {
+  background-color: var(--wbmd-code-surface) !important;
+  border: 1px solid var(--wbmd-border) !important;
+  border-radius: 13px !important;
+  backdrop-filter: blur(14px) saturate(112%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(112%) !important;
+  box-shadow: var(--wbmd-highlight-top), var(--wbmd-shadow-panel) !important;
+  text-shadow: none !important;
+}
+
+html.wb-marbledust .cr-code-like-box__header {
+  background-color: var(--wbmd-code-header) !important;
+  border-bottom: 1px solid var(--wbmd-border) !important;
+  padding: 6px 10px 6px 14px !important;
+}
+
+html.wb-marbledust .cr-code-block__language {
+  font-family: var(--wbmd-font-mono) !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+  color: var(--wbmd-code-lang) !important;
+}
+
+html.wb-marbledust .cr-code-block__file-title,
+html.wb-marbledust .cr-code-block__file-name {
+  font-family: var(--wbmd-font-mono) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: var(--wbmd-prose-heading) !important;
+}
+
+html.wb-marbledust .cr-code-block__copy-icon--copied {
+  color: var(--wbmd-code-copied) !important;
+}
+
+html.wb-marbledust .cr-code-block__pre,
+html.wb-marbledust .cr-code-block__pre code,
+html.wb-marbledust .cb-markdown pre code {
+  font-family: var(--wbmd-font-mono) !important;
+  font-size: 12.75px !important;
+  line-height: 1.72 !important;
+  font-variant-ligatures: contextual !important;
+  color: var(--wbmd-syn-fg) !important;
+  background-color: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  text-shadow: none !important;
+}
+
+html.wb-marbledust .cr-code-block__pre {
+  padding: 13px 16px !important;
+}
+
+/* Prism (.token.*) & Highlight.js (.hljs-*) dual-mode syntax highlight overrides */
+html.wb-marbledust .cr-code-block__pre .token.comment,
+html.wb-marbledust .cr-code-block__pre .token.prolog,
+html.wb-marbledust .cr-code-block__pre .token.cdata,
+html.wb-marbledust .cb-markdown .hljs-comment,
+html.wb-marbledust .cb-markdown .hljs-quote {
+  color: var(--wbmd-syn-comment) !important;
+  font-style: italic !important;
+}
+
+html.wb-marbledust .cr-code-block__pre .token.punctuation,
+html.wb-marbledust .cr-code-block__pre .token.entity {
+  color: var(--wbmd-syn-punct) !important;
+}
+
+html.wb-marbledust .cr-code-block__pre .token.keyword,
+html.wb-marbledust .cr-code-block__pre .token.important,
+html.wb-marbledust .cr-code-block__pre .token.atrule,
+html.wb-marbledust .cr-code-block__pre .token.rule,
+html.wb-marbledust .cr-code-block__pre .token.class-name,
+html.wb-marbledust .cr-code-block__pre .token.doctype,
+html.wb-marbledust .cb-markdown .hljs-keyword,
+html.wb-marbledust .cb-markdown .hljs-selector-tag,
+html.wb-marbledust .cb-markdown .hljs-type,
+html.wb-marbledust .cb-markdown .hljs-doctag {
+  color: var(--wbmd-syn-keyword) !important;
+  font-weight: 500 !important;
+}
+
+html.wb-marbledust .cr-code-block__pre .token.function,
+html.wb-marbledust .cr-code-block__pre .token.title,
+html.wb-marbledust .cb-markdown .hljs-function,
+html.wb-marbledust .cb-markdown .hljs-title,
+html.wb-marbledust .cb-markdown .hljs-title.function_ {
+  color: var(--wbmd-syn-entity) !important;
+}
+
+html.wb-marbledust .cr-code-block__pre .token.number,
+html.wb-marbledust .cr-code-block__pre .token.boolean,
+html.wb-marbledust .cr-code-block__pre .token.literal,
+html.wb-marbledust .cr-code-block__pre .token.constant,
+html.wb-marbledust .cr-code-block__pre .token.attr-name,
+html.wb-marbledust .cr-code-block__pre .token.property,
+html.wb-marbledust .cr-code-block__pre .token.variable,
+html.wb-marbledust .cr-code-block__pre .token.parameter,
+html.wb-marbledust .cb-markdown .hljs-number,
+html.wb-marbledust .cb-markdown .hljs-literal,
+html.wb-marbledust .cb-markdown .hljs-attr,
+html.wb-marbledust .cb-markdown .hljs-attribute,
+html.wb-marbledust .cb-markdown .hljs-variable,
+html.wb-marbledust .cb-markdown .hljs-params {
+  color: var(--wbmd-syn-constant) !important;
+}
+
+html.wb-marbledust .cr-code-block__pre .token.string,
+html.wb-marbledust .cr-code-block__pre .token.char,
+html.wb-marbledust .cr-code-block__pre .token.attr-value,
+html.wb-marbledust .cr-code-block__pre .token.regex,
+html.wb-marbledust .cr-code-block__pre .token.url,
+html.wb-marbledust .cb-markdown .hljs-string,
+html.wb-marbledust .cb-markdown .hljs-regexp {
+  color: var(--wbmd-syn-string) !important;
+}
+
+html.wb-marbledust .cr-code-block__pre .token.builtin,
+html.wb-marbledust .cr-code-block__pre .token.symbol,
+html.wb-marbledust .cr-code-block__pre .token.operator,
+html.wb-marbledust .cb-markdown .hljs-built_in,
+html.wb-marbledust .cb-markdown .hljs-symbol,
+html.wb-marbledust .cb-markdown .hljs-operator {
+  color: var(--wbmd-syn-builtin) !important;
+}
+
+html.wb-marbledust .cr-code-block__pre .token.tag,
+html.wb-marbledust .cr-code-block__pre .token.selector,
+html.wb-marbledust .cr-code-block__pre .token.inserted,
+html.wb-marbledust .cb-markdown .hljs-name,
+html.wb-marbledust .cb-markdown .hljs-tag,
+html.wb-marbledust .cb-markdown .hljs-addition {
+  color: var(--wbmd-syn-tag) !important;
+}
+
+html.wb-marbledust .cr-code-block__pre .token.deleted,
+html.wb-marbledust .cb-markdown .hljs-deletion {
+  color: var(--wbmd-syn-deleted) !important;
 }
 
 /* Monochrome Scrollbars */

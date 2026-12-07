@@ -19,21 +19,24 @@
 
 ## 实机预览
 
-> 所有预览图均为 WorkBuddy 5.12.3 真实注入截图（隐私信息已脱敏），展示于 macOS 太浩湖（Tahoe）暗色与亮色壁纸之上。
-
 <p align="center">
-  <img src="docs/images/preview-dark-thinker.png" alt="WorkBuddy MarbleDust 深色默认效果（沉思者）" width="900"><br>
-  <sub><b>默认黑曜石深色模式（Smoked Obsidian）</b> · <code>03/06 沉思者</code> · 太浩湖暗色背景</sub>
+  <img src="docs/images/preview-chat-dark.png" alt="WorkBuddy MarbleDust 深色对话排版与代码高亮" width="900"><br>
+  <sub><b>深色对话模式（Smoked Obsidian）</b> · 语义高亮、翡翠行内代码与高对比度词法着色</sub>
 </p>
 
 <p align="center">
-  <img src="docs/images/preview-dark-spear.png" alt="WorkBuddy MarbleDust 深色效果（持矛神像）" width="900"><br>
-  <sub><b>黑曜石银尘模式</b> · <code>01/06 持矛神像</code> · 侧栏与紧凑输入条采用极轻磨砂玻璃</sub>
+  <img src="docs/images/preview-chat-light.png" alt="WorkBuddy MarbleDust 浅色对话排版与代码高亮" width="900"><br>
+  <sub><b>浅色对话模式（Alabaster Archival）</b> · 古铜金重点、深森绿胶囊与浅色代码块配色</sub>
 </p>
 
 <p align="center">
-  <img src="docs/images/preview-light-veiled.png" alt="WorkBuddy MarbleDust 浅色石膏模式（面纱）" width="900"><br>
-  <sub><b>雪花石膏浅色模式（Alabaster Archival）</b> · <code>04/06 面纱</code> · 太浩湖亮色背景</sub>
+  <img src="docs/images/preview-dark-thinker.png" alt="WorkBuddy MarbleDust 深色默认首页（沉思者）" width="900"><br>
+  <sub><b>黑曜石深色首页</b> · <code>03/06 沉思者</code> · 轻磨砂侧栏与极简悬浮控制胶囊</sub>
+</p>
+
+<p align="center">
+  <img src="docs/images/preview-light-veiled.png" alt="WorkBuddy MarbleDust 浅色石膏首页（面纱）" width="900"><br>
+  <sub><b>雪花石膏浅色首页</b> · <code>04/06 面纱</code> · 素雅单色石膏点画质感</sub>
 </p>
 
 ---
@@ -45,6 +48,7 @@
 | **实时 WebGL 粒子引擎** | 亮度 + Sobel 边缘重要性采样（无网格摩尔纹），约 14.5 万微粒自适应渲染，附 Canvas 2D 降级与后台自动暂停 |
 | **物理气体尾迹交互** | 无状态顶点着色器计算鼠标气流尾迹，点击空白处触发扩散涟漪，完全不拦截原生控件操作 |
 | **6 尊古典雕塑流体变形** | 内置持矛神像、翼使、沉思者、面纱、仰望、大卫（MIT 许可），弧线平滑变形轮播，也支持导入任意自定义图片 |
+| **双模式对话排版与代码着色** | 为深浅两种背景分别调校正文行距、标题色带、加粗/斜体/高亮/行内代码/路径胶囊、磨砂引用与表格，并定制 Prism 与 Highlight.js 词法高亮色板 |
 | **默认深色 + 极简切换栏** | 默认 Smoked Obsidian 深色模式，右下角 28px 微胶囊（`‹ 03/06 沉思者 › \| ☀ ⏸`）一键切雕塑、切明暗、暂停轮播 |
 | **全页面深度去遮挡** | 完整适配 WorkBuddy 5.2+ / 5.12+ 首页、会话页、助理、定时任务、资料库与发现页，背景微粒全界面贯通 |
 | **非侵入 + 零依赖跨平台** | 仅通过 `127.0.0.1` 回环 CDP 注入，不修改官方安装包与签名，支持 macOS 与 Windows，零 npm 依赖 |
@@ -210,7 +214,7 @@ workbuddy-marbledust/
 ├── SKILL.md                        # 可复用 Agent Skill 清单
 ├── SECURITY.md                     # 安全边界与漏洞披露说明
 ├── CHANGELOG.md                    # 版本更新记录
-├── docs/images/                    # macOS 太浩湖背景实机预览图（已脱敏）
+├── docs/images/                    # 实机预览图
 ├── assets/
 │   ├── particle-engine.js          # WebGL 气体尾迹粒子雕塑引擎（附 Canvas 2D 降级）
 │   ├── skin.css                    # 黑曜石 / 雪花石膏单色玻璃样式表
