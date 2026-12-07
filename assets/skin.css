@@ -1006,16 +1006,16 @@ html.wb-marbledust ::-webkit-scrollbar-thumb:hover {
   background-clip: content-box !important;
 }
 
-/* ---------- 7. Ultra-Clean Minimal Floating Controller Pill ---------- */
+/* ---------- 7. Ultra-Clean Minimal Floating Controller Pill (Auto-Collapsing) ---------- */
 html.wb-marbledust #wb-marbledust-switcher.wbmd-switcher {
   position: fixed !important;
   bottom: 14px !important;
   z-index: 9999 !important;
   display: inline-flex !important;
   align-items: center !important;
-  gap: 2px !important;
+  gap: 0 !important;
   height: 28px !important;
-  padding: 0 6px !important;
+  padding: 0 4px 0 6px !important;
   border-radius: 999px !important;
   background: var(--wbmd-sidebar-bg) !important;
   backdrop-filter: blur(12px) saturate(110%) !important;
@@ -1024,8 +1024,8 @@ html.wb-marbledust #wb-marbledust-switcher.wbmd-switcher {
   box-shadow: var(--wbmd-highlight-top), var(--wbmd-shadow-panel) !important;
   color: var(--wbmd-text-secondary) !important;
   font-family: var(--wbmd-font-sans) !important;
-  opacity: 0.46 !important;
-  transition: opacity 0.2s ease, border-color 0.2s ease, transform 0.2s ease !important;
+  opacity: 0.72 !important;
+  transition: opacity 0.28s ease, padding 0.34s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
   user-select: none !important;
 }
 
@@ -1037,12 +1037,70 @@ html.wb-marbledust #wb-marbledust-switcher.wbmd-switcher--bottom-right {
 html.wb-marbledust #wb-marbledust-switcher.wbmd-switcher--bottom-left {
   left: 16px !important;
   right: auto !important;
+  padding: 0 6px 0 4px !important;
+}
+
+html.wb-marbledust #wb-marbledust-switcher.wbmd-switcher.is-collapsed {
+  padding: 0 3px !important;
+  opacity: 0.38 !important;
 }
 
 html.wb-marbledust #wb-marbledust-switcher.wbmd-switcher:hover,
 html.wb-marbledust #wb-marbledust-switcher.wbmd-switcher:focus-within {
   opacity: 0.98 !important;
   border-color: var(--wbmd-border-strong) !important;
+}
+
+html.wb-marbledust #wb-marbledust-switcher .wbmd-switcher__controls {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 2px !important;
+  min-width: 0 !important;
+  max-width: 280px !important;
+  opacity: 1 !important;
+  margin-right: 2px !important;
+  overflow: hidden !important;
+  white-space: nowrap !important;
+  transition: max-width 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, margin 0.32s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+html.wb-marbledust #wb-marbledust-switcher.wbmd-switcher--bottom-left .wbmd-switcher__controls {
+  margin-right: 0 !important;
+  margin-left: 2px !important;
+}
+
+html.wb-marbledust #wb-marbledust-switcher.is-collapsed .wbmd-switcher__controls {
+  max-width: 0 !important;
+  width: 0 !important;
+  opacity: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  pointer-events: none !important;
+}
+
+html.wb-marbledust #wb-marbledust-switcher .wbmd-switcher__handle {
+  display: inline-grid !important;
+  place-items: center !important;
+  width: 20px !important;
+  height: 20px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  color: var(--wbmd-text-secondary) !important;
+  cursor: pointer !important;
+  flex-shrink: 0 !important;
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), color 0.18s ease, background-color 0.18s ease !important;
+}
+
+html.wb-marbledust #wb-marbledust-switcher .wbmd-switcher__handle:hover {
+  background: var(--wbmd-pill-hover) !important;
+  color: var(--wbmd-text-main) !important;
+}
+
+html.wb-marbledust #wb-marbledust-switcher.is-collapsed .wbmd-switcher__handle {
+  transform: rotate(45deg) !important;
+  color: var(--wbmd-text-main) !important;
 }
 
 html.wb-marbledust #wb-marbledust-switcher .wbmd-switcher__label-btn {

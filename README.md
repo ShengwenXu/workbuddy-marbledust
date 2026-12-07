@@ -19,6 +19,8 @@
 
 ## 实机预览
 
+- **动态演示视频（1600×1000 · 30fps MP4）**：[点击观看完整交互宣传视频 (`docs/demo/workbuddy-marbledust-demo.mp4`)](./docs/demo/workbuddy-marbledust-demo.mp4)，演示鼠标拖拽气流尾迹、点击涟漪、右下角胶囊自动收起与展开、雕塑流体变形、对话排版着色及深浅模式切换。
+
 <p align="center">
   <img src="docs/images/preview-chat-dark.png" alt="WorkBuddy MarbleDust 深色对话排版与代码高亮" width="900"><br>
   <sub><b>深色对话模式（Smoked Obsidian）</b> · 语义高亮、翡翠行内代码与高对比度词法着色</sub>
@@ -49,7 +51,7 @@
 | **物理气体尾迹交互** | 无状态顶点着色器计算鼠标气流尾迹，点击空白处触发扩散涟漪，完全不拦截原生控件操作 |
 | **6 尊古典雕塑流体变形** | 内置持矛神像、翼使、沉思者、面纱、仰望、大卫（MIT 许可），弧线平滑变形轮播，也支持导入任意自定义图片 |
 | **双模式对话排版与代码着色** | 为深浅两种背景分别调校正文行距、标题色带、加粗/斜体/高亮/行内代码/路径胶囊、磨砂引用与表格，并定制 Prism 与 Highlight.js 词法高亮色板 |
-| **默认深色 + 极简切换栏** | 默认 Smoked Obsidian 深色模式，右下角 28px 微胶囊（`‹ 03/06 沉思者 › \| ☀ ⏸`）一键切雕塑、切明暗、暂停轮播 |
+| **默认深色 + 自动收起微胶囊** | 默认 Smoked Obsidian 深色模式，右下角控制胶囊闲置 3 秒自动收起为 28px 磨砂圆点，悬停、点击或按 `[` / `]` 平滑展开（`‹ 03/06 沉思者 › \| ☀ ⏸`） |
 | **全页面深度去遮挡** | 完整适配 WorkBuddy 5.2+ / 5.12+ 首页、会话页、助理、定时任务、资料库与发现页，背景微粒全界面贯通 |
 | **非侵入 + 零依赖跨平台** | 仅通过 `127.0.0.1` 回环 CDP 注入，不修改官方安装包与签名，支持 macOS 与 Windows，零 npm 依赖 |
 | **Agent 一键安装协议** | 内置 `AGENT_INSTALL.md`、`AGENTS.md`、`SKILL.md` 与 `--detached` 自重启安全模式，发给任意 AI Agent 即可装好 |
@@ -61,7 +63,7 @@
 直接将下面这段话发送给你的 AI Agent（支持 WorkBuddy、Claude Code、Antigravity、Cursor、Codex 等）：
 
 ```text
-请帮我安装并启用 WorkBuddy MarbleDust 皮肤仓库：<替换为你的 GitHub 仓库地址或本地目录>
+请帮我安装并启用 WorkBuddy MarbleDust 皮肤仓库：https://github.com/ShengwenXu/workbuddy-marbledust
 请先阅读仓库里的 AGENT_INSTALL.md，按其中的跨平台步骤运行预检并一键启用默认深色主题 gallery-monochrome。如果你当前正运行在 WorkBuddy 内部，请务必加上 --detached 参数，避免重启中断流程。
 ```
 
@@ -80,7 +82,7 @@
 ### macOS
 
 ```bash
-git clone https://github.com/<owner>/workbuddy-marbledust.git
+git clone https://github.com/ShengwenXu/workbuddy-marbledust.git
 cd workbuddy-marbledust
 
 # 1) 一键启动换肤（默认黑曜石深色模式，自动校验官方签名与 CDP 注入）
@@ -106,7 +108,7 @@ cd workbuddy-marbledust
 ### Windows（PowerShell 或双击 `.cmd`）
 
 ```powershell
-git clone https://github.com/<owner>/workbuddy-marbledust.git
+git clone https://github.com/ShengwenXu/workbuddy-marbledust.git
 cd workbuddy-marbledust
 
 # 1) 一键启动换肤（也可直接双击 scripts\win\start.cmd）
@@ -176,7 +178,7 @@ node cli.mjs install-launcher
 
 **页面内快捷操作**：
 - `[` / `]`：快速切换上一尊 / 下一尊雕塑（在输入框或代码编辑器内输入时自动忽略）。
-- 右下角微胶囊：点名称或箭头切雕塑、点 `☀` / `☾` 一键切换深浅模式、点 `⏸` / `▶` 暂停或恢复轮播。
+- 右下角微胶囊：闲置 3 秒自动收起为 28px 磨砂圆点，悬停或点击圆点展开后可切换雕塑、点 `☀` / `☾` 切换深浅模式、点 `⏸` / `▶` 暂停或恢复轮播。
 
 ---
 
@@ -214,7 +216,9 @@ workbuddy-marbledust/
 ├── SKILL.md                        # 可复用 Agent Skill 清单
 ├── SECURITY.md                     # 安全边界与漏洞披露说明
 ├── CHANGELOG.md                    # 版本更新记录
-├── docs/images/                    # 实机预览图
+├── docs/
+│   ├── demo/                       # 1600×1000 30fps 交互宣传视频（MP4）
+│   └── images/                     # 实机预览图
 ├── assets/
 │   ├── particle-engine.js          # WebGL 气体尾迹粒子雕塑引擎（附 Canvas 2D 降级）
 │   ├── skin.css                    # 黑曜石 / 雪花石膏单色玻璃样式表

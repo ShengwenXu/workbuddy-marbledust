@@ -17,12 +17,12 @@ If the repository is not already on disk, clone it into a stable local path:
 
 - macOS:
   ```bash
-  git clone --depth 1 <REPO_URL> "$HOME/.workbuddy-marbledust"
+  git clone --depth 1 https://github.com/ShengwenXu/workbuddy-marbledust.git "$HOME/.workbuddy-marbledust"
   cd "$HOME/.workbuddy-marbledust"
   ```
 - Windows (PowerShell):
   ```powershell
-  git clone --depth 1 <REPO_URL> "$env:USERPROFILE\.workbuddy-marbledust"
+  git clone --depth 1 https://github.com/ShengwenXu/workbuddy-marbledust.git "$env:USERPROFILE\.workbuddy-marbledust"
   Set-Location "$env:USERPROFILE\.workbuddy-marbledust"
   ```
 

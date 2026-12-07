@@ -11,7 +11,7 @@ Apply **WorkBuddy MarbleDust**, a dark-first WebGL monochrome classical marble p
 
 ## Workflow
 
-1. **Locate repository**: Use the local `workbuddy-marbledust` directory (or clone it to `~/.workbuddy-marbledust`).
+1. **Locate repository**: Use the local `workbuddy-marbledust` directory (or clone `https://github.com/ShengwenXu/workbuddy-marbledust.git` to `~/.workbuddy-marbledust`).
 2. **Run preflight check**:
    - macOS: `source ./scripts/mac/common.sh && "$(find_node)" ./cli.mjs doctor --json`
    - Windows: `. .\scripts\win\common.ps1; & (Find-WbmdNode) .\cli.mjs doctor --json`

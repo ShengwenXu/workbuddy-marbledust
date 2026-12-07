@@ -195,13 +195,40 @@
     container.appendChild(canvas);
     container.appendChild(vignette);
 
-    // Ultra-clean minimal floating sculpture & appearance controller
+    // Ultra-clean minimal floating sculpture & appearance controller (auto-collapses when idle)
     var switcherEl = null;
     var switcherIndexEl = null;
     var switcherTitleEl = null;
     var switcherModeBtn = null;
     var switcherPlayBtn = null;
+    var switcherIdleTimer = 0;
+    var switcherHovered = false;
     var currentMode = initialMode;
+    var SWITCHER_IDLE_MS = 3000;
+
+    function clearSwitcherIdleTimer() {
+      if (switcherIdleTimer) {
+        clearTimeout(switcherIdleTimer);
+        switcherIdleTimer = 0;
+      }
+    }
+
+    function scheduleSwitcherCollapse(delayMs) {
+      clearSwitcherIdleTimer();
+      if (!switcherEl || destroyed || switcherHovered) return;
+      switcherIdleTimer = setTimeout(function () {
+        switcherIdleTimer = 0;
+        if (!switcherEl || destroyed || switcherHovered) return;
+        if (switcherEl.contains(document.activeElement)) return;
+        switcherEl.classList.add('is-collapsed');
+      }, delayMs != null ? delayMs : SWITCHER_IDLE_MS);
+    }
+
+    function wakeSwitcher(autoCollapse) {
+      if (!switcherEl || destroyed) return;
+      switcherEl.classList.remove('is-collapsed');
+      if (autoCollapse !== false) scheduleSwitcherCollapse(SWITCHER_IDLE_MS);
+    }
 
     function mountSwitcher() {
       var existing = document.getElementById('wb-marbledust-switcher');
@@ -213,6 +240,9 @@
       nav.className = 'wbmd-switcher wbmd-switcher--' + switcherPosition;
       nav.setAttribute('aria-label', 'MarbleDust 雕塑与明暗切换栏');
 
+      var controls = document.createElement('div');
+      controls.className = 'wbmd-switcher__controls';
+
       if (rawImages.length > 1) {
         var prevBtn = document.createElement('button');
         prevBtn.type = 'button';
@@ -220,8 +250,8 @@
         prevBtn.setAttribute('aria-label', '上一尊雕塑');
         prevBtn.title = '上一尊雕塑 ([)';
         prevBtn.innerHTML = '<svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9.8 3.6L5.4 8l4.4 4.4"/></svg>';
-        prevBtn.addEventListener('click', function () { stepImage(-1, true); });
-        nav.appendChild(prevBtn);
+        prevBtn.addEventListener('click', function () { wakeSwitcher(true); stepImage(-1, true); });
+        controls.appendChild(prevBtn);
       }
 
       var trigger = document.createElement('button');
@@ -229,7 +259,7 @@
       trigger.className = 'wbmd-switcher__label-btn';
       trigger.title = rawImages.length > 1 ? '点击切换下一尊雕塑' : '当前雕塑';
       if (rawImages.length > 1) {
-        trigger.addEventListener('click', function () { stepImage(1, true); });
+        trigger.addEventListener('click', function () { wakeSwitcher(true); stepImage(1, true); });
       }
 
       var idxSpan = document.createElement('span');
@@ -240,7 +270,7 @@
 
       trigger.appendChild(idxSpan);
       trigger.appendChild(titleSpan);
-      nav.appendChild(trigger);
+      controls.appendChild(trigger);
 
       if (rawImages.length > 1) {
         var nextBtn = document.createElement('button');
@@ -249,32 +279,78 @@
         nextBtn.setAttribute('aria-label', '下一尊雕塑');
         nextBtn.title = '下一尊雕塑 (])';
         nextBtn.innerHTML = '<svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 3.6L10.6 8l-4.4 4.4"/></svg>';
-        nextBtn.addEventListener('click', function () { stepImage(1, true); });
-        nav.appendChild(nextBtn);
+        nextBtn.addEventListener('click', function () { wakeSwitcher(true); stepImage(1, true); });
+        controls.appendChild(nextBtn);
       }
 
       var sep = document.createElement('span');
       sep.className = 'wbmd-switcher__sep';
       sep.setAttribute('aria-hidden', 'true');
-      nav.appendChild(sep);
+      controls.appendChild(sep);
 
       var modeBtn = document.createElement('button');
       modeBtn.type = 'button';
       modeBtn.className = 'wbmd-switcher__btn';
       modeBtn.addEventListener('click', function () {
+        wakeSwitcher(true);
         if (onToggleMode) onToggleMode();
         else setMode(currentMode === 'dark' ? 'light' : 'dark');
       });
-      nav.appendChild(modeBtn);
+      controls.appendChild(modeBtn);
 
       var playBtn = null;
       if (rawImages.length > 1) {
         playBtn = document.createElement('button');
         playBtn.type = 'button';
         playBtn.className = 'wbmd-switcher__btn';
-        playBtn.addEventListener('click', function () { toggleAutoSwitch(); });
-        nav.appendChild(playBtn);
+        playBtn.addEventListener('click', function () { wakeSwitcher(true); toggleAutoSwitch(); });
+        controls.appendChild(playBtn);
       }
+
+      var handleBtn = document.createElement('button');
+      handleBtn.type = 'button';
+      handleBtn.className = 'wbmd-switcher__handle';
+      handleBtn.setAttribute('aria-label', '展开或收起 MarbleDust 控制胶囊');
+      handleBtn.title = 'MarbleDust 控制胶囊';
+      handleBtn.innerHTML = '<svg viewBox="0 0 16 16" width="11.5" height="11.5" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"><path d="M8 2.2L10.1 5.9L13.8 8L10.1 10.1L8 13.8L5.9 10.1L2.2 8L5.9 5.9Z"/></svg>';
+      handleBtn.addEventListener('click', function () {
+        if (nav.classList.contains('is-collapsed')) {
+          wakeSwitcher(true);
+        } else {
+          switcherHovered = false;
+          clearSwitcherIdleTimer();
+          nav.classList.add('is-collapsed');
+        }
+      });
+
+      if (switcherPosition === 'bottom-left') {
+        nav.appendChild(handleBtn);
+        nav.appendChild(controls);
+      } else {
+        nav.appendChild(controls);
+        nav.appendChild(handleBtn);
+      }
+
+      nav.addEventListener('mouseenter', function () {
+        switcherHovered = true;
+        clearSwitcherIdleTimer();
+        nav.classList.remove('is-collapsed');
+      });
+      nav.addEventListener('mouseleave', function () {
+        switcherHovered = false;
+        scheduleSwitcherCollapse(SWITCHER_IDLE_MS);
+      });
+      nav.addEventListener('focusin', function () {
+        clearSwitcherIdleTimer();
+        nav.classList.remove('is-collapsed');
+      });
+      nav.addEventListener('focusout', function () {
+        setTimeout(function () {
+          if (!switcherHovered && switcherEl && !switcherEl.contains(document.activeElement)) {
+            scheduleSwitcherCollapse(1400);
+          }
+        }, 0);
+      });
 
       document.body.appendChild(nav);
       switcherEl = nav;
@@ -283,6 +359,7 @@
       switcherModeBtn = modeBtn;
       switcherPlayBtn = playBtn;
       syncSwitcherUI();
+      scheduleSwitcherCollapse(3400);
     }
 
     function syncSwitcherUI() {
@@ -1387,8 +1464,8 @@
       var tag = t && t.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || (t && t.isContentEditable)) return;
       if (t && t.closest && t.closest('.monaco-editor, .cm-editor, [contenteditable="true"]')) return;
-      if (ev.key === '[') stepImage(-1, true);
-      else if (ev.key === ']') stepImage(1, true);
+      if (ev.key === '[') { wakeSwitcher(true); stepImage(-1, true); }
+      else if (ev.key === ']') { wakeSwitcher(true); stepImage(1, true); }
     });
 
     on(window, 'resize', function () {
@@ -1429,6 +1506,7 @@
       destroyed = true;
       stopLoop();
       clearTimeout(resizeTimer);
+      clearSwitcherIdleTimer();
       cleanups.forEach(function (fn) { fn(); });
       cleanups = [];
       if (switcherEl && switcherEl.parentNode) switcherEl.remove();
@@ -1448,6 +1526,12 @@
       step: function (delta) { stepImage(delta, true); },
       switchTo: function (idx) { switchToIndex(idx, true); },
       toggleAutoSwitch: toggleAutoSwitch,
+      wakeSwitcher: wakeSwitcher,
+      setSwitcherCollapsed: function (collapsed) {
+        if (!switcherEl) return;
+        clearSwitcherIdleTimer();
+        switcherEl.classList.toggle('is-collapsed', Boolean(collapsed));
+      },
       getActiveTitle: function () { return (rawImages[activeIndex] && rawImages[activeIndex].title) || ''; },
       destroy: destroy,
     };

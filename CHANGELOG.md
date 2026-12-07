@@ -2,6 +2,13 @@
 
 All notable changes to **WorkBuddy MarbleDust** are documented in this file.
 
+## [1.2.0] - 2026-12-07
+
+### Added
+- Auto-collapsing floating controller pill (`assets/particle-engine.js`, `assets/skin.css`): folds into a 28×28px corner frosted orb after 3 seconds of inactivity and smoothly expands on hover, focus, click, or `[` / `]` keyboard shortcuts.
+- 1600×1000 30fps H.264 promotional demo video (`docs/demo/workbuddy-marbledust-demo.mp4`) showcasing live WebGL mouse-stirring wakes, click ripples, sculpture fluid morphing, auto-collapsing pill, conversation typography, and Dark/Light transitions over macOS Lake Tahoe wallpapers.
+- Direct repository clone URLs populated across `README.md`, `AGENT_INSTALL.md`, and `SKILL.md`.
+
 ## [1.1.0] - 2026-12-07
 
 ### Added

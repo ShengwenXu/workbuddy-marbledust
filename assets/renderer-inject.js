@@ -289,6 +289,8 @@
     stepSculpture: function (delta) { if (engine && engine.step) engine.step(delta); },
     setSculpture: function (idx) { if (engine && engine.switchTo) engine.switchTo(idx); },
     toggleAutoSwitch: function () { if (engine && engine.toggleAutoSwitch) engine.toggleAutoSwitch(); },
+    wakeSwitcher: function (autoCollapse) { if (engine && engine.wakeSwitcher) engine.wakeSwitcher(autoCollapse); },
+    setSwitcherCollapsed: function (collapsed) { if (engine && engine.setSwitcherCollapsed) engine.setSwitcherCollapsed(collapsed); },
     remove: remove,
   };
 })();
