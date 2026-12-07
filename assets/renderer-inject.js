@@ -291,6 +291,10 @@
     toggleAutoSwitch: function () { if (engine && engine.toggleAutoSwitch) engine.toggleAutoSwitch(); },
     wakeSwitcher: function (autoCollapse) { if (engine && engine.wakeSwitcher) engine.wakeSwitcher(autoCollapse); },
     setSwitcherCollapsed: function (collapsed) { if (engine && engine.setSwitcherCollapsed) engine.setSwitcherCollapsed(collapsed); },
+    stepFrame: function (dtSec) { if (engine && engine.stepFrame) engine.stepFrame(dtSec); },
+    resumeAutoClock: function () { if (engine && engine.resumeAutoClock) engine.resumeAutoClock(); },
+    pushPointerAt: function (x, y) { if (engine && engine.pushPointerAt) engine.pushPointerAt(x, y); },
+    burstAt: function (x, y, r) { if (engine && engine.burstAt) engine.burstAt(x, y, r); },
     remove: remove,
   };
 })();

@@ -1304,8 +1304,8 @@
         morphActive = false;
         morphElapsed = 0;
         introElapsed = 0;
-        introProgress = (reducedMotion.matches || document.hidden) ? 1 : 0;
-      } else if (reducedMotion.matches || document.hidden) {
+        introProgress = (!manualClock && (reducedMotion.matches || document.hidden)) ? 1 : 0;
+      } else if (!manualClock && (reducedMotion.matches || document.hidden)) {
         morphActive = false;
         morphElapsed = 0;
         renderFrame(performance.now(), true);
@@ -1318,8 +1318,8 @@
       }
 
       updateUnderlayOpacity();
-      if (reducedMotion.matches || document.hidden) renderFrame(performance.now(), true);
-      scheduleNextSwitch();
+      if (!manualClock && (reducedMotion.matches || document.hidden)) renderFrame(performance.now(), true);
+      if (!manualClock) scheduleNextSwitch();
     }
 
     function stepImage(delta, userInitiated) {
@@ -1395,6 +1395,60 @@
       });
     }
 
+    var manualClock = false;
+
+    function stepFrame(dtSec) {
+      if (destroyed || !currPrepared) return;
+      manualClock = true;
+      stopLoop();
+      var stepSec = clamp(Number(dtSec) || (1 / 60), 0.001, 0.05);
+      if (darkMix !== darkTarget) {
+        var mStep = stepSec / 0.42;
+        darkMix = darkMix < darkTarget ? M.min(darkTarget, darkMix + mStep) : M.max(darkTarget, darkMix - mStep);
+      }
+      simTime += stepSec;
+      if (introProgress < 1) {
+        introElapsed += stepSec;
+        introProgress = clamp(introElapsed / settings.introDurationSec, 0, 1);
+      }
+      if (morphActive) {
+        morphElapsed += stepSec;
+        if (morphElapsed >= morphFar * 1.14 + morphStagger + 0.08) {
+          morphActive = false;
+          prevPrepared = currPrepared;
+          prevItem = currItem;
+          prevLayout = currLayout.slice();
+        }
+      }
+      updateUnderlayOpacity();
+      var ptrCount = packPointerUniforms();
+      renderer.draw({
+        viewW: viewW,
+        viewH: viewH,
+        pxW: pxW,
+        pxH: pxH,
+        dpr: dpr,
+        currLayout: currLayout,
+        prevLayout: prevLayout,
+        ptrSegs: ptrSegVals,
+        ptrMots: ptrMotVals,
+        ptrCount: ptrCount,
+        simTime: simTime,
+        introProgress: introProgress,
+        morphActive: morphActive,
+        morphElapsed: morphElapsed,
+        morphNear: morphNear,
+        morphFar: morphFar,
+        morphStagger: morphStagger,
+        darkMix: darkMix,
+      });
+    }
+
+    function resumeAutoClock() {
+      manualClock = false;
+      syncLoop();
+    }
+
     function stopLoop() {
       if (rafId) {
         cancelAnimationFrame(rafId);
@@ -1411,7 +1465,7 @@
     }
 
     function syncLoop() {
-      if (destroyed) return;
+      if (destroyed || manualClock) return;
       resize();
       if (reducedMotion.matches) {
         stopLoop();
@@ -1532,6 +1586,10 @@
         clearSwitcherIdleTimer();
         switcherEl.classList.toggle('is-collapsed', Boolean(collapsed));
       },
+      stepFrame: stepFrame,
+      resumeAutoClock: resumeAutoClock,
+      pushPointerAt: function (x, y) { pushPointerMove(x, y, simTime); },
+      burstAt: function (x, y, r) { injectRadialBurst(x, y, r || 56); },
       getActiveTitle: function () { return (rawImages[activeIndex] && rawImages[activeIndex].title) || ''; },
       destroy: destroy,
     };

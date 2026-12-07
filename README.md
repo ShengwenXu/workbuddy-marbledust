@@ -19,16 +19,16 @@
 
 ## 实机预览
 
-- **动态演示视频（1600×1000 · 30fps MP4）**：[点击观看完整交互宣传视频 (`docs/demo/workbuddy-marbledust-demo.mp4`)](./docs/demo/workbuddy-marbledust-demo.mp4)，演示鼠标拖拽气流尾迹、点击涟漪、右下角胶囊自动收起与展开、雕塑流体变形、对话排版着色及深浅模式切换。
+- **动态演示视频（1600×1000 · 90fps MP4）**：[点击观看完整交互宣传视频 (`docs/demo/workbuddy-marbledust-demo.mp4`)](./docs/demo/workbuddy-marbledust-demo.mp4)，演示鼠标拖拽气流尾迹、点击涟漪、右下角胶囊自动收起与展开、雕塑流体变形、克制单色对话排版及深浅模式切换。
 
 <p align="center">
-  <img src="docs/images/preview-chat-dark.png" alt="WorkBuddy MarbleDust 深色对话排版与代码高亮" width="900"><br>
-  <sub><b>深色对话模式（Smoked Obsidian）</b> · 语义高亮、翡翠行内代码与高对比度词法着色</sub>
+  <img src="docs/images/preview-chat-dark.png" alt="WorkBuddy MarbleDust 深色对话排版与矿物色代码高亮" width="900"><br>
+  <sub><b>深色对话模式（Smoked Obsidian）</b> · 编排单色字重层级与低饱和矿物色词法着色</sub>
 </p>
 
 <p align="center">
-  <img src="docs/images/preview-chat-light.png" alt="WorkBuddy MarbleDust 浅色对话排版与代码高亮" width="900"><br>
-  <sub><b>浅色对话模式（Alabaster Archival）</b> · 古铜金重点、深森绿胶囊与浅色代码块配色</sub>
+  <img src="docs/images/preview-chat-light.png" alt="WorkBuddy MarbleDust 浅色对话排版与矿物色代码高亮" width="900"><br>
+  <sub><b>浅色对话模式（Alabaster Archival）</b> · 素白磨砂行内胶囊与典藏墨水语法配色</sub>
 </p>
 
 <p align="center">
@@ -50,7 +50,7 @@
 | **实时 WebGL 粒子引擎** | 亮度 + Sobel 边缘重要性采样（无网格摩尔纹），约 14.5 万微粒自适应渲染，附 Canvas 2D 降级与后台自动暂停 |
 | **物理气体尾迹交互** | 无状态顶点着色器计算鼠标气流尾迹，点击空白处触发扩散涟漪，完全不拦截原生控件操作 |
 | **6 尊古典雕塑流体变形** | 内置持矛神像、翼使、沉思者、面纱、仰望、大卫（MIT 许可），弧线平滑变形轮播，也支持导入任意自定义图片 |
-| **双模式对话排版与代码着色** | 为深浅两种背景分别调校正文行距、标题色带、加粗/斜体/高亮/行内代码/路径胶囊、磨砂引用与表格，并定制 Prism 与 Highlight.js 词法高亮色板 |
+| **克制编排排版与矿物代码配色** | 正文回归字重与明度层级（摒弃高饱和彩色底块），行内代码采用中性磨砂片，代码块采用 Flexoki / Vesper 风格低饱和矿物色（陶土、钢蓝、苔绿、暖赭石），深浅背景久看不累 |
 | **默认深色 + 自动收起微胶囊** | 默认 Smoked Obsidian 深色模式，右下角控制胶囊闲置 3 秒自动收起为 28px 磨砂圆点，悬停、点击或按 `[` / `]` 平滑展开（`‹ 03/06 沉思者 › \| ☀ ⏸`） |
 | **全页面深度去遮挡** | 完整适配 WorkBuddy 5.2+ / 5.12+ 首页、会话页、助理、定时任务、资料库与发现页，背景微粒全界面贯通 |
 | **非侵入 + 零依赖跨平台** | 仅通过 `127.0.0.1` 回环 CDP 注入，不修改官方安装包与签名，支持 macOS 与 Windows，零 npm 依赖 |
@@ -217,7 +217,7 @@ workbuddy-marbledust/
 ├── SECURITY.md                     # 安全边界与漏洞披露说明
 ├── CHANGELOG.md                    # 版本更新记录
 ├── docs/
-│   ├── demo/                       # 1600×1000 30fps 交互宣传视频（MP4）
+│   ├── demo/                       # 1600×1000 90fps 交互宣传视频（MP4）
 │   └── images/                     # 实机预览图
 ├── assets/
 │   ├── particle-engine.js          # WebGL 气体尾迹粒子雕塑引擎（附 Canvas 2D 降级）

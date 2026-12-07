@@ -44,55 +44,56 @@ html.wb-marbledust {
   --wbmd-font-sans: "Inter", "IBM Plex Sans", "HarmonyOS Sans SC", "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
   --wbmd-font-mono: "JetBrains Mono", "IBM Plex Mono", "SF Mono", "Cascadia Code", ui-monospace, Menlo, Consolas, monospace;
 
-  /* Editorial Reading & Syntax Palette (Smoked Obsidian Dark) */
-  --wbmd-prose-text: #ebedf2;
-  --wbmd-prose-heading: #ffffff;
-  --wbmd-prose-h2-bar: #7dd3fc;
-  --wbmd-prose-h3: #dbeafe;
-  --wbmd-prose-h4: #cbd5e1;
-  --wbmd-prose-strong: #fde68a;
-  --wbmd-prose-strong-bg: rgba(253, 230, 138, 0.085);
-  --wbmd-prose-em: #d8b4fe;
-  --wbmd-prose-mark-bg: rgba(251, 191, 36, 0.22);
-  --wbmd-prose-mark-fg: #fef3c7;
-  --wbmd-prose-mark-border: rgba(251, 191, 36, 0.45);
-  --wbmd-prose-link: #60a5fa;
-  --wbmd-prose-link-hover: #93c5fd;
-  --wbmd-prose-link-underline: rgba(96, 165, 250, 0.40);
-  --wbmd-prose-marker: #7dd3fc;
-  --wbmd-prose-hr: rgba(255, 255, 255, 0.13);
-  --wbmd-inline-code-fg: #6ee7b7;
-  --wbmd-inline-code-bg: rgba(16, 185, 129, 0.13);
-  --wbmd-inline-code-border: rgba(110, 231, 183, 0.24);
-  --wbmd-path-fg: #7dd3fc;
-  --wbmd-path-bg: rgba(56, 189, 248, 0.13);
-  --wbmd-path-border: rgba(125, 211, 252, 0.28);
-  --wbmd-path-hover-bg: rgba(56, 189, 248, 0.22);
-  --wbmd-quote-bg: rgba(14, 17, 24, 0.56);
-  --wbmd-quote-bar: #f59e0b;
-  --wbmd-quote-text: #d7dce6;
-  --wbmd-reasoning-bar: rgba(167, 139, 250, 0.56);
-  --wbmd-reasoning-text: #a5aec0;
-  --wbmd-code-surface: rgba(9, 11, 17, 0.84);
-  --wbmd-code-header: rgba(255, 255, 255, 0.045);
-  --wbmd-code-lang: #7dd3fc;
-  --wbmd-code-copied: #34d399;
-  --wbmd-table-bg: rgba(10, 12, 18, 0.72);
-  --wbmd-table-head: rgba(255, 255, 255, 0.065);
-  --wbmd-table-stripe: rgba(255, 255, 255, 0.025);
-  --wbmd-table-hover: rgba(125, 211, 252, 0.075);
-  --wbmd-selection-bg: rgba(125, 211, 252, 0.26);
+  /* Mature Editorial Typography & Mineral Syntax Palette (Smoked Obsidian Dark) */
+  --wbmd-prose-text: #d5d9e2;
+  --wbmd-prose-heading: #f7f8fa;
+  --wbmd-prose-h2-bar: rgba(244, 244, 245, 0.34);
+  --wbmd-prose-h3: #e8ebf0;
+  --wbmd-prose-h4: #cfd4de;
+  --wbmd-prose-strong: #ffffff;
+  --wbmd-prose-strong-bg: transparent;
+  --wbmd-prose-em: #b3bac8;
+  --wbmd-prose-mark-bg: rgba(216, 192, 138, 0.16);
+  --wbmd-prose-mark-fg: #f3e8d2;
+  --wbmd-prose-mark-border: rgba(216, 192, 138, 0.30);
+  --wbmd-prose-link: #8eb4e6;
+  --wbmd-prose-link-hover: #b4cef0;
+  --wbmd-prose-link-underline: rgba(142, 180, 230, 0.32);
+  --wbmd-prose-marker: rgba(220, 224, 234, 0.48);
+  --wbmd-prose-hr: rgba(255, 255, 255, 0.10);
+  --wbmd-inline-code-fg: #e6eaf2;
+  --wbmd-inline-code-bg: rgba(255, 255, 255, 0.075);
+  --wbmd-inline-code-border: rgba(255, 255, 255, 0.11);
+  --wbmd-path-fg: #a9c5e8;
+  --wbmd-path-bg: rgba(255, 255, 255, 0.065);
+  --wbmd-path-border: rgba(169, 197, 232, 0.22);
+  --wbmd-path-hover-bg: rgba(169, 197, 232, 0.14);
+  --wbmd-quote-bg: rgba(14, 16, 22, 0.52);
+  --wbmd-quote-bar: rgba(244, 244, 245, 0.28);
+  --wbmd-quote-text: #bfc6d4;
+  --wbmd-reasoning-bar: rgba(255, 255, 255, 0.18);
+  --wbmd-reasoning-text: #949cad;
+  --wbmd-code-surface: rgba(10, 12, 17, 0.86);
+  --wbmd-code-header: rgba(255, 255, 255, 0.035);
+  --wbmd-code-lang: #9ba3b4;
+  --wbmd-code-copied: #8ec4a2;
+  --wbmd-table-bg: rgba(10, 12, 17, 0.74);
+  --wbmd-table-head: rgba(255, 255, 255, 0.05);
+  --wbmd-table-stripe: rgba(255, 255, 255, 0.02);
+  --wbmd-table-hover: rgba(255, 255, 255, 0.045);
+  --wbmd-selection-bg: rgba(142, 180, 230, 0.24);
 
-  --wbmd-syn-fg: #e2e8f0;
-  --wbmd-syn-comment: #7c89a3;
-  --wbmd-syn-keyword: #c084fc;
-  --wbmd-syn-entity: #60a5fa;
-  --wbmd-syn-constant: #fbbf24;
-  --wbmd-syn-string: #34d399;
-  --wbmd-syn-builtin: #fb923c;
-  --wbmd-syn-tag: #22d3ee;
-  --wbmd-syn-deleted: #fb7185;
-  --wbmd-syn-punct: #94a3b8;
+  /* Desaturated Mineral Syntax Palette (Flexoki / Vesper inspired) */
+  --wbmd-syn-fg: #dcdfe6;
+  --wbmd-syn-comment: #6f7788;
+  --wbmd-syn-keyword: #d9977e;
+  --wbmd-syn-entity: #8ab4e0;
+  --wbmd-syn-constant: #d6b67e;
+  --wbmd-syn-string: #8ec09e;
+  --wbmd-syn-builtin: #88b8ba;
+  --wbmd-syn-tag: #c49ec7;
+  --wbmd-syn-deleted: #d6858a;
+  --wbmd-syn-punct: #8b93a4;
 }
 
 html.wb-marbledust[data-wb-glass="balanced"] {
@@ -133,55 +134,56 @@ html.wb-marbledust[data-wb-skin-mode="light"] {
   --wbmd-focus-ring: 0 0 0 3px rgba(17, 19, 24, 0.08);
   --wbmd-hero-shadow: 0 1px 16px rgba(244, 244, 246, 0.96), 0 0 28px rgba(244, 244, 246, 0.90);
 
-  /* Editorial Reading & Syntax Palette (Alabaster Archival Light) */
-  --wbmd-prose-text: #1b1f27;
-  --wbmd-prose-heading: #0b0e14;
-  --wbmd-prose-h2-bar: #0284c7;
-  --wbmd-prose-h3: #1e3a5f;
-  --wbmd-prose-h4: #334155;
-  --wbmd-prose-strong: #85340b;
-  --wbmd-prose-strong-bg: rgba(254, 243, 199, 0.86);
-  --wbmd-prose-em: #6d28d9;
-  --wbmd-prose-mark-bg: rgba(254, 240, 138, 0.82);
-  --wbmd-prose-mark-fg: #451a03;
-  --wbmd-prose-mark-border: rgba(217, 119, 6, 0.50);
-  --wbmd-prose-link: #0369a1;
-  --wbmd-prose-link-hover: #075985;
-  --wbmd-prose-link-underline: rgba(3, 105, 161, 0.36);
-  --wbmd-prose-marker: #0284c7;
-  --wbmd-prose-hr: rgba(15, 23, 42, 0.12);
-  --wbmd-inline-code-fg: #047857;
-  --wbmd-inline-code-bg: rgba(236, 253, 245, 0.90);
-  --wbmd-inline-code-border: rgba(5, 150, 105, 0.32);
-  --wbmd-path-fg: #0369a1;
-  --wbmd-path-bg: rgba(224, 242, 254, 0.90);
-  --wbmd-path-border: rgba(2, 132, 199, 0.32);
-  --wbmd-path-hover-bg: rgba(186, 230, 253, 0.95);
+  /* Mature Editorial Typography & Mineral Syntax Palette (Alabaster Archival Light) */
+  --wbmd-prose-text: #272b34;
+  --wbmd-prose-heading: #101218;
+  --wbmd-prose-h2-bar: rgba(16, 18, 24, 0.28);
+  --wbmd-prose-h3: #1a1e26;
+  --wbmd-prose-h4: #363c48;
+  --wbmd-prose-strong: #0a0c10;
+  --wbmd-prose-strong-bg: transparent;
+  --wbmd-prose-em: #4a5160;
+  --wbmd-prose-mark-bg: rgba(214, 182, 114, 0.28);
+  --wbmd-prose-mark-fg: #1d1912;
+  --wbmd-prose-mark-border: rgba(168, 134, 68, 0.34);
+  --wbmd-prose-link: #245796;
+  --wbmd-prose-link-hover: #183d6e;
+  --wbmd-prose-link-underline: rgba(36, 87, 150, 0.30);
+  --wbmd-prose-marker: rgba(39, 43, 52, 0.45);
+  --wbmd-prose-hr: rgba(15, 23, 42, 0.10);
+  --wbmd-inline-code-fg: #1f242e;
+  --wbmd-inline-code-bg: rgba(255, 255, 255, 0.84);
+  --wbmd-inline-code-border: rgba(15, 23, 42, 0.13);
+  --wbmd-path-fg: #245796;
+  --wbmd-path-bg: rgba(255, 255, 255, 0.84);
+  --wbmd-path-border: rgba(36, 87, 150, 0.20);
+  --wbmd-path-hover-bg: rgba(241, 245, 250, 0.96);
   --wbmd-quote-bg: rgba(255, 255, 255, 0.72);
-  --wbmd-quote-bar: #d97706;
-  --wbmd-quote-text: #334155;
-  --wbmd-reasoning-bar: rgba(109, 40, 217, 0.42);
-  --wbmd-reasoning-text: #475569;
-  --wbmd-code-surface: rgba(255, 255, 255, 0.86);
-  --wbmd-code-header: rgba(15, 23, 42, 0.045);
-  --wbmd-code-lang: #0369a1;
-  --wbmd-code-copied: #059669;
-  --wbmd-table-bg: rgba(255, 255, 255, 0.82);
-  --wbmd-table-head: rgba(15, 23, 42, 0.055);
-  --wbmd-table-stripe: rgba(15, 23, 42, 0.025);
-  --wbmd-table-hover: rgba(2, 132, 199, 0.06);
-  --wbmd-selection-bg: rgba(2, 132, 199, 0.18);
+  --wbmd-quote-bar: rgba(16, 18, 24, 0.24);
+  --wbmd-quote-text: #444b58;
+  --wbmd-reasoning-bar: rgba(16, 18, 24, 0.16);
+  --wbmd-reasoning-text: #5a6270;
+  --wbmd-code-surface: rgba(255, 255, 255, 0.88);
+  --wbmd-code-header: rgba(15, 23, 42, 0.035);
+  --wbmd-code-lang: #5c6474;
+  --wbmd-code-copied: #2e6f4e;
+  --wbmd-table-bg: rgba(255, 255, 255, 0.84);
+  --wbmd-table-head: rgba(15, 23, 42, 0.045);
+  --wbmd-table-stripe: rgba(15, 23, 42, 0.018);
+  --wbmd-table-hover: rgba(15, 23, 42, 0.04);
+  --wbmd-selection-bg: rgba(36, 87, 150, 0.16);
 
-  --wbmd-syn-fg: #1e293b;
-  --wbmd-syn-comment: #64748b;
-  --wbmd-syn-keyword: #7e22ce;
-  --wbmd-syn-entity: #0369a1;
-  --wbmd-syn-constant: #b45309;
-  --wbmd-syn-string: #047857;
-  --wbmd-syn-builtin: #c2410c;
-  --wbmd-syn-tag: #0e7490;
-  --wbmd-syn-deleted: #be123c;
-  --wbmd-syn-punct: #475569;
+  /* Desaturated Archival Ink Syntax Palette (Flexoki Light inspired) */
+  --wbmd-syn-fg: #232730;
+  --wbmd-syn-comment: #767f90;
+  --wbmd-syn-keyword: #a14a35;
+  --wbmd-syn-entity: #255a94;
+  --wbmd-syn-constant: #8a6022;
+  --wbmd-syn-string: #2d6c4d;
+  --wbmd-syn-builtin: #2a686d;
+  --wbmd-syn-tag: #734d7e;
+  --wbmd-syn-deleted: #a33b44;
+  --wbmd-syn-punct: #5c6474;
 }
 
 html.wb-marbledust[data-wb-skin-mode="light"][data-wb-glass="balanced"] {
@@ -647,22 +649,22 @@ html.wb-marbledust .cr-markdown h2,
 html.wb-marbledust .cb-markdown h2 {
   color: var(--wbmd-prose-heading) !important;
   font-size: 1.08em !important;
-  font-weight: 650 !important;
-  letter-spacing: -0.018em !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.02em !important;
   line-height: 1.42 !important;
-  padding-left: 10px !important;
-  border-left: 3px solid var(--wbmd-prose-h2-bar) !important;
-  margin-top: 18px !important;
-  margin-bottom: 8px !important;
+  padding-bottom: 5px !important;
+  border-bottom: 1px solid var(--wbmd-prose-hr) !important;
+  margin-top: 20px !important;
+  margin-bottom: 10px !important;
 }
 
 html.wb-marbledust .cr-markdown h3,
 html.wb-marbledust .cb-markdown h3 {
   color: var(--wbmd-prose-h3) !important;
   font-size: 1.01em !important;
-  font-weight: 650 !important;
-  letter-spacing: -0.012em !important;
-  margin-top: 14px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.014em !important;
+  margin-top: 15px !important;
   margin-bottom: 6px !important;
 }
 
@@ -676,18 +678,16 @@ html.wb-marbledust .cb-markdown h6 {
   font-weight: 600 !important;
 }
 
-/* Semantic text emphasis: Bold highlight, Italic tint, Mark glow, Links & List markers */
+/* Restrained editorial emphasis: pure weight & luminance hierarchy (no rainbow pills) */
 html.wb-marbledust .cr-markdown strong,
 html.wb-marbledust .cr-markdown b,
 html.wb-marbledust .cb-markdown strong,
 html.wb-marbledust .cb-markdown b {
   color: var(--wbmd-prose-strong) !important;
-  background-color: var(--wbmd-prose-strong-bg) !important;
-  font-weight: 650 !important;
-  padding: 0.04em 0.26em !important;
-  border-radius: 4px !important;
-  box-decoration-break: clone !important;
-  -webkit-box-decoration-break: clone !important;
+  background-color: transparent !important;
+  font-weight: 600 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
 }
 
 html.wb-marbledust .cr-markdown em,

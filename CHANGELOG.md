@@ -2,6 +2,12 @@
 
 All notable changes to **WorkBuddy MarbleDust** are documented in this file.
 
+## [1.2.1] - 2026-12-07
+
+### Changed
+- Refined conversation prose and code syntax palette in `assets/skin.css` from bright multi-hue pills to a restrained editorial monochrome hierarchy (weight & luminance contrast for headings/bold/italic, neutral frosted inline-code chips, muted slate-blue links) paired with a desaturated archival mineral syntax palette (terracotta, steel/Prussian blue, sage/moss green, warm ochre) for both Dark and Light modes.
+- Re-rendered `docs/demo/workbuddy-marbledust-demo.mp4` at true deterministic `90.00 fps` (`1600×1000`, 1,080 unique WebGL frames, H.264) and updated `docs/images/preview-chat-dark.png` and `docs/images/preview-chat-light.png`.
+
 ## [1.2.0] - 2026-12-07
 
 ### Added
