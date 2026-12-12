@@ -101,8 +101,11 @@ export function findWorkBuddyApp() {
       process.env.WBMD_APP_PATH || process.env.WBPS_APP_PATH,
       join(localAppData, 'Programs', 'WorkBuddy', 'WorkBuddy.exe'),
       join(localAppData, 'WorkBuddy', 'WorkBuddy.exe'),
+      join(localAppData, 'Tencent', 'WorkBuddy', 'WorkBuddy.exe'),
       join(progFiles, 'WorkBuddy', 'WorkBuddy.exe'),
+      join(progFiles, 'Tencent', 'WorkBuddy', 'WorkBuddy.exe'),
       join(progFiles86, 'WorkBuddy', 'WorkBuddy.exe'),
+      join(progFiles86, 'Tencent', 'WorkBuddy', 'WorkBuddy.exe'),
     ].filter(Boolean);
 
     for (const exePath of candidates) {
@@ -117,7 +120,7 @@ export function findWorkBuddyApp() {
       }
     }
 
-    // Fallback: inspect Windows Registry uninstall locations
+    // Fallback: inspect Windows Registry uninstall entries (DisplayIcon & InstallLocation)
     const regKeys = [
       'HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall',
       'HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall',
@@ -126,15 +129,28 @@ export function findWorkBuddyApp() {
     for (const key of regKeys) {
       const out = tryExec('reg', ['query', key, '/s', '/f', 'WorkBuddy', '/d']);
       if (!out) continue;
-      const match = out.match(/([A-Za-z]:\\[^\r\n"]*?WorkBuddy\.exe)/i);
-      if (match && existsSync(match[1])) {
+      const exeMatch = out.match(/([A-Za-z]:\\[^\r\n",]*?WorkBuddy\.exe)/i);
+      if (exeMatch && existsSync(exeMatch[1])) {
         return {
           platform: 'win32',
-          appPath: match[1],
-          exePath: match[1],
-          processName: basename(match[1]),
-          version: getWindowsFileVersion(match[1]),
+          appPath: exeMatch[1],
+          exePath: exeMatch[1],
+          processName: basename(exeMatch[1]),
+          version: getWindowsFileVersion(exeMatch[1]),
         };
+      }
+      const dirMatch = out.match(/InstallLocation\s+REG_\w+\s+([A-Za-z]:\\[^\r\n"]+)/i);
+      if (dirMatch) {
+        const fromDir = join(dirMatch[1].trim(), 'WorkBuddy.exe');
+        if (existsSync(fromDir)) {
+          return {
+            platform: 'win32',
+            appPath: fromDir,
+            exePath: fromDir,
+            processName: basename(fromDir),
+            version: getWindowsFileVersion(fromDir),
+          };
+        }
       }
     }
     return null;
@@ -305,13 +321,18 @@ export function verifyPortOwner(port, appInfo) {
   }
 
   if (IS_WIN) {
+    const expectedProc = (appInfo?.processName || 'WorkBuddy.exe').replace(/\.exe$/i, '').toLowerCase();
+    const matchesOwner = (name) => {
+      const lower = (name || '').toLowerCase();
+      return lower.includes('workbuddy') || (expectedProc && lower.includes(expectedProc));
+    };
     const out = tryExec('powershell.exe', [
       '-NoProfile',
       '-Command',
       `$c = Get-NetTCPConnection -LocalPort ${port} -State Listen -ErrorAction SilentlyContinue | Select-Object -First 1; if ($c) { (Get-Process -Id $c.OwningProcess -ErrorAction SilentlyContinue).ProcessName }`,
     ]);
     if (out) {
-      return out.toLowerCase().includes('workbuddy');
+      return matchesOwner(out);
     }
     // Fallback netstat
     const ns = tryExec('netstat', ['-ano', '-p', 'TCP']) || '';
@@ -319,7 +340,7 @@ export function verifyPortOwner(port, appInfo) {
     if (!line) return false;
     const pid = line.trim().split(/\s+/).pop();
     const tl = tryExec('tasklist', ['/FI', `PID eq ${pid}`, '/NH']) || '';
-    return tl.toLowerCase().includes('workbuddy');
+    return matchesOwner(tl);
   }
 
   return true;

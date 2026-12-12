@@ -11,7 +11,7 @@
 ![Dependencies](https://img.shields.io/badge/Dependencies-0-111318?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-111318?style=flat-square)
 
-[实机预览](#实机预览) · [一句话让 Agent 安装](#一句话让-agent-一键安装) · [快速开始](#快速开始) · [内置主题](#内置主题预设) · [永久快捷启动](#永久快捷启动重启不掉皮肤) · [安全边界](#原理与安全边界)
+[实机预览](#实机预览) · [字体与阅读优化](#对话字体与阅读配色优化) · [一句话让 Agent 安装](#一句话让-agent-一键安装) · [快速开始](#快速开始) · [内置主题](#内置主题预设) · [永久快捷启动](#永久快捷启动重启不掉皮肤) · [安全边界](#原理与安全边界)
 
 </div>
 
@@ -58,6 +58,22 @@
 
 ---
 
+## 对话字体与阅读配色优化
+
+为了让长篇对话与代码阅读在粒子背景之上保持高清晰度且久看不累，MarbleDust 同时覆盖 WorkBuddy 5.12 的 `.cr-markdown` / `.cr-code-like-box` / Prism `.token.*` 与 5.2+ 的 `.cb-markdown` / Highlight.js `.hljs-*`，构建了一套克制的双模式编排体系：
+
+<p align="center">
+  <img src="docs/images/typography-guide.png" alt="WorkBuddy MarbleDust 双模式字体排版与矿物配色体系说明" width="900"><br>
+  <sub><b>双模式编排单色与矿物代码配色说明</b> · 左侧黑曜石深色（Smoked Obsidian），右侧雪花石膏浅色（Alabaster Archival）</sub>
+</p>
+
+- **中英混排字体栈与阅读节奏**：正文优先调用 `Inter`、`IBM Plex Sans`、`HarmonyOS Sans SC`、`PingFang SC`，启用 `cv02` 至 `cv11` 光学字形特性，搭配 `1.78` 行距、`0.01em` 正文字距与 `-0.02em` 标题紧缩字距，长段落层次分明。
+- **摒弃霓虹底块的单色字重层级**：`strong` 依靠纯白 / 深墨字重对比突出，`em` 使用静灰 / 炭灰斜体，行内 `code` 采用中性磨砂片而非高饱和彩色胶囊，仅在链接、可点击文件路径与 `<mark>` 上保留极低饱和度的钢蓝 / 羊皮纸色相。
+- **低饱和矿物色代码高亮**：代码块统一采用 `JetBrains Mono`、`IBM Plex Mono`、`SF Mono` 等宽字体（`1.72` 行距 + 连字支持），参考 Flexoki 与 Vesper 色板为深浅模式分别调校陶土、钢蓝 / 普鲁士蓝、鼠尾草 / 苔藓绿、暖砂 / 赭石等低饱和矿物色，同时在代码块、表格与引用块内关闭正文文字投影，保证字符边缘锐利清晰。
+- **双模式深度同步**：点击切换深浅模式时同步翻转 WorkBuddy 5.12 的 `.agent-ui-theme` 与 `.cr-theme[data-cr-theme]` 容器，侧栏标题、图标、对话正文与代码色板一步到位。
+
+---
+
 ## 一句话让 Agent 一键安装
 
 直接将下面这段话发送给你的 AI Agent（支持 WorkBuddy、Claude Code、Antigravity、Cursor、Codex 等）：
@@ -77,9 +93,17 @@
 
 - **操作系统**：macOS 或 Windows 10/11
 - **客户端**：官方腾讯 WorkBuddy 桌面端（已实测适配 5.12.3，兼容 5.2.x）
-- **运行时**：Node.js >= 20（启动脚本会自动探测系统 Node，若未安装也会自动回退使用 WorkBuddy 自带的 Node 22 运行时，无需 `npm install`）
+- **运行时**：零额外前置安装（脚本会自动探测系统 Node.js >= 20，未安装时自动回退使用 WorkBuddy 内置的 Node 22；远程安装脚本在未安装 Git 时也会自动回退下载 GitHub 压缩包，无需 `npm install`）
 
 ### macOS
+
+**方式 A：一行命令直接安装并启用（无需预装 Git 或 Node.js）**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/ShengwenXu/workbuddy-marbledust/main/install.sh | bash
+```
+
+**方式 B：克隆到本地后管理主题**
 
 ```bash
 git clone https://github.com/ShengwenXu/workbuddy-marbledust.git
@@ -105,7 +129,15 @@ cd workbuddy-marbledust
 ./scripts/mac/restore.sh
 ```
 
-### Windows（PowerShell 或双击 `.cmd`）
+### Windows（一行安装、PowerShell 或双击 `.cmd`）
+
+**方式 A：PowerShell 一行命令直接安装并启用（无需预装 Git 或 Node.js）**
+
+```powershell
+irm https://raw.githubusercontent.com/ShengwenXu/workbuddy-marbledust/main/install.ps1 | iex
+```
+
+**方式 B：克隆到本地后管理主题（也可直接双击 `scripts\win\start.cmd` / `restore.cmd`）**
 
 ```powershell
 git clone https://github.com/ShengwenXu/workbuddy-marbledust.git

@@ -2,6 +2,19 @@
 
 All notable changes to **WorkBuddy MarbleDust** are documented in this file.
 
+## [1.3.0] - 2026-12-12
+
+### Added
+- Zero-prerequisite one-line remote installers for both macOS (`curl ... | bash`) and Windows (`irm ... | iex`) with automatic GitHub archive fallback when `git` is not installed.
+- Dedicated typography and reading palette showcase section in `README.md` with dual-mode specification diagram (`docs/images/typography-guide.png`).
+
+### Fixed
+- Windows hot theme publishing (`cli.mjs`): update `liveThemeDir` files in-place via atomic `theme.json` rename on `win32` to avoid `EPERM`/`EBUSY` while `fs.watch()` holds the directory handle.
+- Windows Desktop launcher (`cli.mjs`): resolve the true Desktop folder via `[Environment]::GetFolderPath('Desktop')` for OneDrive-redirected desktops and escape quotes safely.
+- Windows discovery & verification (`scripts/lib/platform.mjs`, `scripts/injector.mjs`): added `%LOCALAPPDATA%\Tencent\WorkBuddy`, Registry `InstallLocation` fallback, custom executable name matching in port ownership checks, and case-insensitive `win32` path boundary validation.
+- Windows `.cmd` wrappers (`scripts/win/start.cmd`, `restore.cmd`): added UTF-8 codepage (`chcp 65001`) and pause-on-error so double-clicked console errors remain readable.
+- Windows `install.ps1`: avoid terminating interactive PowerShell windows when executed via `irm ... | iex`.
+
 ## [1.2.1] - 2026-12-07
 
 ### Changed

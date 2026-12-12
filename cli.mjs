@@ -132,6 +132,24 @@ function publishThemeDir(srcThemeDir, paths) {
   if (!existsSync(join(srcThemeDir, 'theme.json'))) {
     throw new Error(`Theme missing theme.json: ${srcThemeDir}`);
   }
+  // On Windows, fs.watch() in injector.mjs holds a handle on liveThemeDir, so renaming the directory
+  // throws EPERM/EBUSY. Update contents in-place atomically via theme.json.tmp -> theme.json instead.
+  if (IS_WIN) {
+    mkdirSync(paths.liveThemeDir, { recursive: true });
+    for (const entry of readdirSync(paths.liveThemeDir, { withFileTypes: true })) {
+      if (entry.name === 'theme.json') continue;
+      rmSync(join(paths.liveThemeDir, entry.name), { recursive: true, force: true });
+    }
+    for (const entry of readdirSync(srcThemeDir, { withFileTypes: true })) {
+      if (entry.name === 'theme.json') continue;
+      cpSync(join(srcThemeDir, entry.name), join(paths.liveThemeDir, entry.name), { recursive: true, force: true });
+    }
+    const tmpJson = join(paths.liveThemeDir, `.theme-${Date.now()}.json.tmp`);
+    copyFileSync(join(srcThemeDir, 'theme.json'), tmpJson);
+    renameSync(tmpJson, join(paths.liveThemeDir, 'theme.json'));
+    return;
+  }
+
   const tmpDir = join(paths.root, `.theme-tmp-${Date.now()}`);
   const oldDir = join(paths.root, `.theme-old-${Date.now()}`);
   rmSync(tmpDir, { recursive: true, force: true });
@@ -653,16 +671,25 @@ exec "${startScript.replace(/"/g, '\\"')}" >/dev/null 2>&1
   }
 
   if (IS_WIN) {
-    const desktop = join(homedir(), 'Desktop');
+    let desktop = join(homedir(), 'Desktop');
+    try {
+      const resolvedDesktop = execFileSync('powershell.exe', [
+        '-NoProfile',
+        '-Command',
+        "[Environment]::GetFolderPath('Desktop')",
+      ], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], windowsHide: true }).trim();
+      if (resolvedDesktop) desktop = resolvedDesktop;
+    } catch {}
     const lnkPath = join(desktop, 'WorkBuddy MarbleDust.lnk');
     const psScript = join(ROOT_DIR, 'scripts', 'win', 'start.ps1');
     const iconLoc = app ? `${app.exePath},0` : '';
     const esc = (s) => s.replace(/'/g, "''");
+    const psArgs = `-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "${psScript}"`;
     const cmd = [
       `$w = New-Object -ComObject WScript.Shell;`,
       `$s = $w.CreateShortcut('${esc(lnkPath)}');`,
       `$s.TargetPath = 'powershell.exe';`,
-      `$s.Arguments = '-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "${psScript.replace(/"/g, '""')}"';`,
+      `$s.Arguments = '${esc(psArgs)}';`,
       `$s.WorkingDirectory = '${esc(ROOT_DIR)}';`,
       iconLoc ? `$s.IconLocation = '${esc(iconLoc)}';` : '',
       `$s.Save();`,
@@ -680,9 +707,21 @@ exec "${startScript.replace(/"/g, '\\"')}" >/dev/null 2>&1
 }
 
 async function cmdRemoveLauncher(opts) {
-  const target = IS_MAC
-    ? join(homedir(), 'Applications', 'WorkBuddy MarbleDust.app')
-    : join(homedir(), 'Desktop', 'WorkBuddy MarbleDust.lnk');
+  let target;
+  if (IS_MAC) {
+    target = join(homedir(), 'Applications', 'WorkBuddy MarbleDust.app');
+  } else {
+    let desktop = join(homedir(), 'Desktop');
+    try {
+      const resolvedDesktop = execFileSync('powershell.exe', [
+        '-NoProfile',
+        '-Command',
+        "[Environment]::GetFolderPath('Desktop')",
+      ], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], windowsHide: true }).trim();
+      if (resolvedDesktop) desktop = resolvedDesktop;
+    } catch {}
+    target = join(desktop, 'WorkBuddy MarbleDust.lnk');
+  }
   rmSync(target, { recursive: true, force: true });
   out(opts, { ok: true, removed: target }, [
     `[workbuddy-marbledust] Removed launcher: ${target}`,

@@ -12,7 +12,7 @@
 import { readFileSync, realpathSync, statSync, watch } from 'node:fs';
 import { extname, join, resolve, sep } from 'node:path';
 
-const VERSION = '1.0.0';
+const VERSION = '1.3.0';
 const MAX_SINGLE_IMAGE_BYTES = 16 * 1024 * 1024;
 const MAX_TOTAL_IMAGE_BYTES = 24 * 1024 * 1024;
 const GLOBAL_KEY = '__WBMD__';
@@ -67,7 +67,9 @@ const MIME_MAP = {
 function assertWithin(baseDir, targetPath, label) {
   const realBase = realpathSync(baseDir);
   const realTarget = realpathSync(targetPath);
-  if (realTarget !== realBase && !realTarget.startsWith(realBase + sep)) {
+  const cmpBase = process.platform === 'win32' ? realBase.toLowerCase() : realBase;
+  const cmpTarget = process.platform === 'win32' ? realTarget.toLowerCase() : realTarget;
+  if (cmpTarget !== cmpBase && !cmpTarget.startsWith(cmpBase + sep)) {
     fail(`${label} escapes allowed directory`);
   }
   return realTarget;
